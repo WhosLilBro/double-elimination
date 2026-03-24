@@ -1,0 +1,66 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// Пользователь (организатор турнира)
+model User {
+  id            String       @id @default(cuid())
+  name          String?
+  email         String       @unique
+  password      String
+  createdAt     DateTime     @default(now())
+  tournaments   Tournament[]
+}
+
+// Турнир
+model Tournament {
+  id               String        @id @default(cuid())
+  name             String
+  status           String        @default("DRAFT") // DRAFT, ACTIVE, FINISHED
+  gamesPerMatch    Int           @default(1)   // партий на каждом этапе
+  tiebreakType     String        @default("NONE") // NONE, EXTRA_GAME, POINTS
+  bracketType      String        @default("FIXED") // FIXED, RESEED, DRAW_EACH_ROUND
+  createdAt        DateTime      @default(now())
+  userId           String
+  user             User          @relation(fields: [userId], references: [id])
+  participants     Participant[]
+  matches          Match[]
+}
+
+// Участник турнира
+model Participant {
+  id            String      @id @default(cuid())
+  firstName     String
+  lastName      String
+  rating        Int         @default(0)
+  losses        Int         @default(0)  // 0 или 1 — при 2 выбывает
+  isEliminated  Boolean     @default(false)
+  bracket       String      @default("WINNER") // WINNER или LOSER
+  tournamentId  String
+  tournament    Tournament  @relation(fields: [tournamentId], references: [id])
+  matchesAsP1   Match[]     @relation("Player1")
+  matchesAsP2   Match[]     @relation("Player2")
+}
+
+// Матч (пара участников в туре)
+model Match {
+  id            String      @id @default(cuid())
+  round         Int         // номер тура
+  bracket       String      // WINNER, LOSER, GRAND_FINAL
+  status        String      @default("PENDING") // PENDING, FINISHED
+  scoreP1       Float?        // счёт первого участника
+  scoreP2       Float?        // счёт второго участника
+  winnerId      String?
+  tournamentId  String
+  tournament    Tournament  @relation(fields: [tournamentId], references: [id])
+  player1Id     String?
+  player1       Participant? @relation("Player1", fields: [player1Id], references: [id])
+  player2Id     String?
+  player2       Participant? @relation("Player2", fields: [player2Id], references: [id])
+}
