@@ -1,4 +1,5 @@
-import { type DefaultSession, type NextAuthConfig } from "next-auth";
+import { type DefaultSession } from "next-auth";
+import type { NextAuthOptions } from "next-auth";
 import CredentialsProvider from "next-auth/providers/credentials";
 import bcrypt from "bcryptjs";
 import { db } from "~/server/db";
@@ -7,11 +8,12 @@ declare module "next-auth" {
   interface Session extends DefaultSession {
     user: {
       id: string;
+      role: string;
     } & DefaultSession["user"];
   }
 }
 
-export const authConfig = {
+export const authConfig: NextAuthOptions = {
   providers: [
     CredentialsProvider({
       name: "credentials",
@@ -35,16 +37,37 @@ export const authConfig = {
 
         if (!isValid) return null;
 
-        return { id: user.id, name: user.name, email: user.email };
+        return { id: user.id, name: user.name, email: user.email, role: user.role };
       },
     }),
   ],
   callbacks: {
-    session: ({ session, token }) => ({
+    jwt: ({ token, user, trigger, session }: {
+      token: any;
+      user: any;
+      trigger?: string;
+      session?: any;
+    }) => {
+      if (user) {
+        token.id = user.id;
+        token.role = user.role;
+        token.name = user.name;
+        token.email = user.email;
+      }
+      if (trigger === "update" && session) {
+        token.name = session.name;
+        token.email = session.email;
+      }
+      return token;
+    },
+    session: ({ session, token }: { session: any; token: any }) => ({
       ...session,
       user: {
         ...session.user,
-        id: token.sub!,
+        id: token.id,
+        role: token.role,
+        name: token.name,
+        email: token.email,
       },
     }),
   },
@@ -54,4 +77,4 @@ export const authConfig = {
   pages: {
     signIn: "/auth/signin",
   },
-} satisfies NextAuthConfig;
+};

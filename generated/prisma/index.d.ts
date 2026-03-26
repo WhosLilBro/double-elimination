@@ -33,6 +33,11 @@ export type Participant = $Result.DefaultSelection<Prisma.$ParticipantPayload>
  * 
  */
 export type Match = $Result.DefaultSelection<Prisma.$MatchPayload>
+/**
+ * Model Game
+ * 
+ */
+export type Game = $Result.DefaultSelection<Prisma.$GamePayload>
 
 /**
  * ##  Prisma Client ʲˢ
@@ -191,6 +196,16 @@ export class PrismaClient<
     * ```
     */
   get match(): Prisma.MatchDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.game`: Exposes CRUD operations for the **Game** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Games
+    * const games = await prisma.game.findMany()
+    * ```
+    */
+  get game(): Prisma.GameDelegate<ExtArgs, ClientOptions>;
 }
 
 export namespace Prisma {
@@ -635,7 +650,8 @@ export namespace Prisma {
     User: 'User',
     Tournament: 'Tournament',
     Participant: 'Participant',
-    Match: 'Match'
+    Match: 'Match',
+    Game: 'Game'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -654,7 +670,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "user" | "tournament" | "participant" | "match"
+      modelProps: "user" | "tournament" | "participant" | "match" | "game"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -954,6 +970,80 @@ export namespace Prisma {
           }
         }
       }
+      Game: {
+        payload: Prisma.$GamePayload<ExtArgs>
+        fields: Prisma.GameFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.GameFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$GamePayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.GameFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$GamePayload>
+          }
+          findFirst: {
+            args: Prisma.GameFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$GamePayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.GameFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$GamePayload>
+          }
+          findMany: {
+            args: Prisma.GameFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$GamePayload>[]
+          }
+          create: {
+            args: Prisma.GameCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$GamePayload>
+          }
+          createMany: {
+            args: Prisma.GameCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.GameCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$GamePayload>[]
+          }
+          delete: {
+            args: Prisma.GameDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$GamePayload>
+          }
+          update: {
+            args: Prisma.GameUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$GamePayload>
+          }
+          deleteMany: {
+            args: Prisma.GameDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.GameUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.GameUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$GamePayload>[]
+          }
+          upsert: {
+            args: Prisma.GameUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$GamePayload>
+          }
+          aggregate: {
+            args: Prisma.GameAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateGame>
+          }
+          groupBy: {
+            args: Prisma.GameGroupByArgs<ExtArgs>
+            result: $Utils.Optional<GameGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.GameCountArgs<ExtArgs>
+            result: $Utils.Optional<GameCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -1054,6 +1144,7 @@ export namespace Prisma {
     tournament?: TournamentOmit
     participant?: ParticipantOmit
     match?: MatchOmit
+    game?: GameOmit
   }
 
   /* Types for Logging */
@@ -1135,10 +1226,12 @@ export namespace Prisma {
 
   export type UserCountOutputType = {
     tournaments: number
+    participants: number
   }
 
   export type UserCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     tournaments?: boolean | UserCountOutputTypeCountTournamentsArgs
+    participants?: boolean | UserCountOutputTypeCountParticipantsArgs
   }
 
   // Custom InputTypes
@@ -1157,6 +1250,13 @@ export namespace Prisma {
    */
   export type UserCountOutputTypeCountTournamentsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: TournamentWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountParticipantsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ParticipantWhereInput
   }
 
 
@@ -1241,6 +1341,37 @@ export namespace Prisma {
 
 
   /**
+   * Count Type MatchCountOutputType
+   */
+
+  export type MatchCountOutputType = {
+    games: number
+  }
+
+  export type MatchCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    games?: boolean | MatchCountOutputTypeCountGamesArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * MatchCountOutputType without action
+   */
+  export type MatchCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MatchCountOutputType
+     */
+    select?: MatchCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * MatchCountOutputType without action
+   */
+  export type MatchCountOutputTypeCountGamesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: GameWhereInput
+  }
+
+
+  /**
    * Models
    */
 
@@ -1250,8 +1381,18 @@ export namespace Prisma {
 
   export type AggregateUser = {
     _count: UserCountAggregateOutputType | null
+    _avg: UserAvgAggregateOutputType | null
+    _sum: UserSumAggregateOutputType | null
     _min: UserMinAggregateOutputType | null
     _max: UserMaxAggregateOutputType | null
+  }
+
+  export type UserAvgAggregateOutputType = {
+    rating: number | null
+  }
+
+  export type UserSumAggregateOutputType = {
+    rating: number | null
   }
 
   export type UserMinAggregateOutputType = {
@@ -1259,6 +1400,8 @@ export namespace Prisma {
     name: string | null
     email: string | null
     password: string | null
+    role: string | null
+    rating: number | null
     createdAt: Date | null
   }
 
@@ -1267,6 +1410,8 @@ export namespace Prisma {
     name: string | null
     email: string | null
     password: string | null
+    role: string | null
+    rating: number | null
     createdAt: Date | null
   }
 
@@ -1275,16 +1420,28 @@ export namespace Prisma {
     name: number
     email: number
     password: number
+    role: number
+    rating: number
     createdAt: number
     _all: number
   }
 
+
+  export type UserAvgAggregateInputType = {
+    rating?: true
+  }
+
+  export type UserSumAggregateInputType = {
+    rating?: true
+  }
 
   export type UserMinAggregateInputType = {
     id?: true
     name?: true
     email?: true
     password?: true
+    role?: true
+    rating?: true
     createdAt?: true
   }
 
@@ -1293,6 +1450,8 @@ export namespace Prisma {
     name?: true
     email?: true
     password?: true
+    role?: true
+    rating?: true
     createdAt?: true
   }
 
@@ -1301,6 +1460,8 @@ export namespace Prisma {
     name?: true
     email?: true
     password?: true
+    role?: true
+    rating?: true
     createdAt?: true
     _all?: true
   }
@@ -1343,6 +1504,18 @@ export namespace Prisma {
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
+     * Select which fields to average
+    **/
+    _avg?: UserAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: UserSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
      * Select which fields to find the minimum value
     **/
     _min?: UserMinAggregateInputType
@@ -1373,6 +1546,8 @@ export namespace Prisma {
     take?: number
     skip?: number
     _count?: UserCountAggregateInputType | true
+    _avg?: UserAvgAggregateInputType
+    _sum?: UserSumAggregateInputType
     _min?: UserMinAggregateInputType
     _max?: UserMaxAggregateInputType
   }
@@ -1382,8 +1557,12 @@ export namespace Prisma {
     name: string | null
     email: string
     password: string
+    role: string
+    rating: number
     createdAt: Date
     _count: UserCountAggregateOutputType | null
+    _avg: UserAvgAggregateOutputType | null
+    _sum: UserSumAggregateOutputType | null
     _min: UserMinAggregateOutputType | null
     _max: UserMaxAggregateOutputType | null
   }
@@ -1407,8 +1586,11 @@ export namespace Prisma {
     name?: boolean
     email?: boolean
     password?: boolean
+    role?: boolean
+    rating?: boolean
     createdAt?: boolean
     tournaments?: boolean | User$tournamentsArgs<ExtArgs>
+    participants?: boolean | User$participantsArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["user"]>
 
@@ -1417,6 +1599,8 @@ export namespace Prisma {
     name?: boolean
     email?: boolean
     password?: boolean
+    role?: boolean
+    rating?: boolean
     createdAt?: boolean
   }, ExtArgs["result"]["user"]>
 
@@ -1425,6 +1609,8 @@ export namespace Prisma {
     name?: boolean
     email?: boolean
     password?: boolean
+    role?: boolean
+    rating?: boolean
     createdAt?: boolean
   }, ExtArgs["result"]["user"]>
 
@@ -1433,12 +1619,15 @@ export namespace Prisma {
     name?: boolean
     email?: boolean
     password?: boolean
+    role?: boolean
+    rating?: boolean
     createdAt?: boolean
   }
 
-  export type UserOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "email" | "password" | "createdAt", ExtArgs["result"]["user"]>
+  export type UserOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "email" | "password" | "role" | "rating" | "createdAt", ExtArgs["result"]["user"]>
   export type UserInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     tournaments?: boolean | User$tournamentsArgs<ExtArgs>
+    participants?: boolean | User$participantsArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type UserIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
@@ -1448,12 +1637,15 @@ export namespace Prisma {
     name: "User"
     objects: {
       tournaments: Prisma.$TournamentPayload<ExtArgs>[]
+      participants: Prisma.$ParticipantPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
       name: string | null
       email: string
       password: string
+      role: string
+      rating: number
       createdAt: Date
     }, ExtArgs["result"]["user"]>
     composites: {}
@@ -1850,6 +2042,7 @@ export namespace Prisma {
   export interface Prisma__UserClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     tournaments<T extends User$tournamentsArgs<ExtArgs> = {}>(args?: Subset<T, User$tournamentsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TournamentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    participants<T extends User$participantsArgs<ExtArgs> = {}>(args?: Subset<T, User$participantsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ParticipantPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1883,6 +2076,8 @@ export namespace Prisma {
     readonly name: FieldRef<"User", 'String'>
     readonly email: FieldRef<"User", 'String'>
     readonly password: FieldRef<"User", 'String'>
+    readonly role: FieldRef<"User", 'String'>
+    readonly rating: FieldRef<"User", 'Int'>
     readonly createdAt: FieldRef<"User", 'DateTime'>
   }
     
@@ -2291,6 +2486,30 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: TournamentScalarFieldEnum | TournamentScalarFieldEnum[]
+  }
+
+  /**
+   * User.participants
+   */
+  export type User$participantsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Participant
+     */
+    select?: ParticipantSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Participant
+     */
+    omit?: ParticipantOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ParticipantInclude<ExtArgs> | null
+    where?: ParticipantWhereInput
+    orderBy?: ParticipantOrderByWithRelationInput | ParticipantOrderByWithRelationInput[]
+    cursor?: ParticipantWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ParticipantScalarFieldEnum | ParticipantScalarFieldEnum[]
   }
 
   /**
@@ -3530,6 +3749,7 @@ export namespace Prisma {
     isEliminated: boolean | null
     bracket: string | null
     tournamentId: string | null
+    userId: string | null
   }
 
   export type ParticipantMaxAggregateOutputType = {
@@ -3541,6 +3761,7 @@ export namespace Prisma {
     isEliminated: boolean | null
     bracket: string | null
     tournamentId: string | null
+    userId: string | null
   }
 
   export type ParticipantCountAggregateOutputType = {
@@ -3552,6 +3773,7 @@ export namespace Prisma {
     isEliminated: number
     bracket: number
     tournamentId: number
+    userId: number
     _all: number
   }
 
@@ -3575,6 +3797,7 @@ export namespace Prisma {
     isEliminated?: true
     bracket?: true
     tournamentId?: true
+    userId?: true
   }
 
   export type ParticipantMaxAggregateInputType = {
@@ -3586,6 +3809,7 @@ export namespace Prisma {
     isEliminated?: true
     bracket?: true
     tournamentId?: true
+    userId?: true
   }
 
   export type ParticipantCountAggregateInputType = {
@@ -3597,6 +3821,7 @@ export namespace Prisma {
     isEliminated?: true
     bracket?: true
     tournamentId?: true
+    userId?: true
     _all?: true
   }
 
@@ -3695,6 +3920,7 @@ export namespace Prisma {
     isEliminated: boolean
     bracket: string
     tournamentId: string
+    userId: string | null
     _count: ParticipantCountAggregateOutputType | null
     _avg: ParticipantAvgAggregateOutputType | null
     _sum: ParticipantSumAggregateOutputType | null
@@ -3725,7 +3951,9 @@ export namespace Prisma {
     isEliminated?: boolean
     bracket?: boolean
     tournamentId?: boolean
+    userId?: boolean
     tournament?: boolean | TournamentDefaultArgs<ExtArgs>
+    user?: boolean | Participant$userArgs<ExtArgs>
     matchesAsP1?: boolean | Participant$matchesAsP1Args<ExtArgs>
     matchesAsP2?: boolean | Participant$matchesAsP2Args<ExtArgs>
     _count?: boolean | ParticipantCountOutputTypeDefaultArgs<ExtArgs>
@@ -3740,7 +3968,9 @@ export namespace Prisma {
     isEliminated?: boolean
     bracket?: boolean
     tournamentId?: boolean
+    userId?: boolean
     tournament?: boolean | TournamentDefaultArgs<ExtArgs>
+    user?: boolean | Participant$userArgs<ExtArgs>
   }, ExtArgs["result"]["participant"]>
 
   export type ParticipantSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -3752,7 +3982,9 @@ export namespace Prisma {
     isEliminated?: boolean
     bracket?: boolean
     tournamentId?: boolean
+    userId?: boolean
     tournament?: boolean | TournamentDefaultArgs<ExtArgs>
+    user?: boolean | Participant$userArgs<ExtArgs>
   }, ExtArgs["result"]["participant"]>
 
   export type ParticipantSelectScalar = {
@@ -3764,26 +3996,31 @@ export namespace Prisma {
     isEliminated?: boolean
     bracket?: boolean
     tournamentId?: boolean
+    userId?: boolean
   }
 
-  export type ParticipantOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "firstName" | "lastName" | "rating" | "losses" | "isEliminated" | "bracket" | "tournamentId", ExtArgs["result"]["participant"]>
+  export type ParticipantOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "firstName" | "lastName" | "rating" | "losses" | "isEliminated" | "bracket" | "tournamentId" | "userId", ExtArgs["result"]["participant"]>
   export type ParticipantInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     tournament?: boolean | TournamentDefaultArgs<ExtArgs>
+    user?: boolean | Participant$userArgs<ExtArgs>
     matchesAsP1?: boolean | Participant$matchesAsP1Args<ExtArgs>
     matchesAsP2?: boolean | Participant$matchesAsP2Args<ExtArgs>
     _count?: boolean | ParticipantCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type ParticipantIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     tournament?: boolean | TournamentDefaultArgs<ExtArgs>
+    user?: boolean | Participant$userArgs<ExtArgs>
   }
   export type ParticipantIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     tournament?: boolean | TournamentDefaultArgs<ExtArgs>
+    user?: boolean | Participant$userArgs<ExtArgs>
   }
 
   export type $ParticipantPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "Participant"
     objects: {
       tournament: Prisma.$TournamentPayload<ExtArgs>
+      user: Prisma.$UserPayload<ExtArgs> | null
       matchesAsP1: Prisma.$MatchPayload<ExtArgs>[]
       matchesAsP2: Prisma.$MatchPayload<ExtArgs>[]
     }
@@ -3796,6 +4033,7 @@ export namespace Prisma {
       isEliminated: boolean
       bracket: string
       tournamentId: string
+      userId: string | null
     }, ExtArgs["result"]["participant"]>
     composites: {}
   }
@@ -4191,6 +4429,7 @@ export namespace Prisma {
   export interface Prisma__ParticipantClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     tournament<T extends TournamentDefaultArgs<ExtArgs> = {}>(args?: Subset<T, TournamentDefaultArgs<ExtArgs>>): Prisma__TournamentClient<$Result.GetResult<Prisma.$TournamentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    user<T extends Participant$userArgs<ExtArgs> = {}>(args?: Subset<T, Participant$userArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     matchesAsP1<T extends Participant$matchesAsP1Args<ExtArgs> = {}>(args?: Subset<T, Participant$matchesAsP1Args<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MatchPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     matchesAsP2<T extends Participant$matchesAsP2Args<ExtArgs> = {}>(args?: Subset<T, Participant$matchesAsP2Args<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MatchPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
@@ -4230,6 +4469,7 @@ export namespace Prisma {
     readonly isEliminated: FieldRef<"Participant", 'Boolean'>
     readonly bracket: FieldRef<"Participant", 'String'>
     readonly tournamentId: FieldRef<"Participant", 'String'>
+    readonly userId: FieldRef<"Participant", 'String'>
   }
     
 
@@ -4624,6 +4864,25 @@ export namespace Prisma {
   }
 
   /**
+   * Participant.user
+   */
+  export type Participant$userArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the User
+     */
+    select?: UserSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the User
+     */
+    omit?: UserOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserInclude<ExtArgs> | null
+    where?: UserWhereInput
+  }
+
+  /**
    * Participant.matchesAsP1
    */
   export type Participant$matchesAsP1Args<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -4706,12 +4965,16 @@ export namespace Prisma {
     round: number | null
     scoreP1: number | null
     scoreP2: number | null
+    ratingChangeP1: number | null
+    ratingChangeP2: number | null
   }
 
   export type MatchSumAggregateOutputType = {
     round: number | null
     scoreP1: number | null
     scoreP2: number | null
+    ratingChangeP1: number | null
+    ratingChangeP2: number | null
   }
 
   export type MatchMinAggregateOutputType = {
@@ -4725,6 +4988,8 @@ export namespace Prisma {
     tournamentId: string | null
     player1Id: string | null
     player2Id: string | null
+    ratingChangeP1: number | null
+    ratingChangeP2: number | null
   }
 
   export type MatchMaxAggregateOutputType = {
@@ -4738,6 +5003,8 @@ export namespace Prisma {
     tournamentId: string | null
     player1Id: string | null
     player2Id: string | null
+    ratingChangeP1: number | null
+    ratingChangeP2: number | null
   }
 
   export type MatchCountAggregateOutputType = {
@@ -4751,6 +5018,8 @@ export namespace Prisma {
     tournamentId: number
     player1Id: number
     player2Id: number
+    ratingChangeP1: number
+    ratingChangeP2: number
     _all: number
   }
 
@@ -4759,12 +5028,16 @@ export namespace Prisma {
     round?: true
     scoreP1?: true
     scoreP2?: true
+    ratingChangeP1?: true
+    ratingChangeP2?: true
   }
 
   export type MatchSumAggregateInputType = {
     round?: true
     scoreP1?: true
     scoreP2?: true
+    ratingChangeP1?: true
+    ratingChangeP2?: true
   }
 
   export type MatchMinAggregateInputType = {
@@ -4778,6 +5051,8 @@ export namespace Prisma {
     tournamentId?: true
     player1Id?: true
     player2Id?: true
+    ratingChangeP1?: true
+    ratingChangeP2?: true
   }
 
   export type MatchMaxAggregateInputType = {
@@ -4791,6 +5066,8 @@ export namespace Prisma {
     tournamentId?: true
     player1Id?: true
     player2Id?: true
+    ratingChangeP1?: true
+    ratingChangeP2?: true
   }
 
   export type MatchCountAggregateInputType = {
@@ -4804,6 +5081,8 @@ export namespace Prisma {
     tournamentId?: true
     player1Id?: true
     player2Id?: true
+    ratingChangeP1?: true
+    ratingChangeP2?: true
     _all?: true
   }
 
@@ -4904,6 +5183,8 @@ export namespace Prisma {
     tournamentId: string
     player1Id: string | null
     player2Id: string | null
+    ratingChangeP1: number | null
+    ratingChangeP2: number | null
     _count: MatchCountAggregateOutputType | null
     _avg: MatchAvgAggregateOutputType | null
     _sum: MatchSumAggregateOutputType | null
@@ -4936,9 +5217,13 @@ export namespace Prisma {
     tournamentId?: boolean
     player1Id?: boolean
     player2Id?: boolean
+    ratingChangeP1?: boolean
+    ratingChangeP2?: boolean
     tournament?: boolean | TournamentDefaultArgs<ExtArgs>
     player1?: boolean | Match$player1Args<ExtArgs>
     player2?: boolean | Match$player2Args<ExtArgs>
+    games?: boolean | Match$gamesArgs<ExtArgs>
+    _count?: boolean | MatchCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["match"]>
 
   export type MatchSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -4952,6 +5237,8 @@ export namespace Prisma {
     tournamentId?: boolean
     player1Id?: boolean
     player2Id?: boolean
+    ratingChangeP1?: boolean
+    ratingChangeP2?: boolean
     tournament?: boolean | TournamentDefaultArgs<ExtArgs>
     player1?: boolean | Match$player1Args<ExtArgs>
     player2?: boolean | Match$player2Args<ExtArgs>
@@ -4968,6 +5255,8 @@ export namespace Prisma {
     tournamentId?: boolean
     player1Id?: boolean
     player2Id?: boolean
+    ratingChangeP1?: boolean
+    ratingChangeP2?: boolean
     tournament?: boolean | TournamentDefaultArgs<ExtArgs>
     player1?: boolean | Match$player1Args<ExtArgs>
     player2?: boolean | Match$player2Args<ExtArgs>
@@ -4984,13 +5273,17 @@ export namespace Prisma {
     tournamentId?: boolean
     player1Id?: boolean
     player2Id?: boolean
+    ratingChangeP1?: boolean
+    ratingChangeP2?: boolean
   }
 
-  export type MatchOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "round" | "bracket" | "status" | "scoreP1" | "scoreP2" | "winnerId" | "tournamentId" | "player1Id" | "player2Id", ExtArgs["result"]["match"]>
+  export type MatchOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "round" | "bracket" | "status" | "scoreP1" | "scoreP2" | "winnerId" | "tournamentId" | "player1Id" | "player2Id" | "ratingChangeP1" | "ratingChangeP2", ExtArgs["result"]["match"]>
   export type MatchInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     tournament?: boolean | TournamentDefaultArgs<ExtArgs>
     player1?: boolean | Match$player1Args<ExtArgs>
     player2?: boolean | Match$player2Args<ExtArgs>
+    games?: boolean | Match$gamesArgs<ExtArgs>
+    _count?: boolean | MatchCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type MatchIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     tournament?: boolean | TournamentDefaultArgs<ExtArgs>
@@ -5009,6 +5302,7 @@ export namespace Prisma {
       tournament: Prisma.$TournamentPayload<ExtArgs>
       player1: Prisma.$ParticipantPayload<ExtArgs> | null
       player2: Prisma.$ParticipantPayload<ExtArgs> | null
+      games: Prisma.$GamePayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -5021,6 +5315,8 @@ export namespace Prisma {
       tournamentId: string
       player1Id: string | null
       player2Id: string | null
+      ratingChangeP1: number | null
+      ratingChangeP2: number | null
     }, ExtArgs["result"]["match"]>
     composites: {}
   }
@@ -5418,6 +5714,7 @@ export namespace Prisma {
     tournament<T extends TournamentDefaultArgs<ExtArgs> = {}>(args?: Subset<T, TournamentDefaultArgs<ExtArgs>>): Prisma__TournamentClient<$Result.GetResult<Prisma.$TournamentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     player1<T extends Match$player1Args<ExtArgs> = {}>(args?: Subset<T, Match$player1Args<ExtArgs>>): Prisma__ParticipantClient<$Result.GetResult<Prisma.$ParticipantPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     player2<T extends Match$player2Args<ExtArgs> = {}>(args?: Subset<T, Match$player2Args<ExtArgs>>): Prisma__ParticipantClient<$Result.GetResult<Prisma.$ParticipantPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    games<T extends Match$gamesArgs<ExtArgs> = {}>(args?: Subset<T, Match$gamesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$GamePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -5457,6 +5754,8 @@ export namespace Prisma {
     readonly tournamentId: FieldRef<"Match", 'String'>
     readonly player1Id: FieldRef<"Match", 'String'>
     readonly player2Id: FieldRef<"Match", 'String'>
+    readonly ratingChangeP1: FieldRef<"Match", 'Int'>
+    readonly ratingChangeP2: FieldRef<"Match", 'Int'>
   }
     
 
@@ -5889,6 +6188,30 @@ export namespace Prisma {
   }
 
   /**
+   * Match.games
+   */
+  export type Match$gamesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Game
+     */
+    select?: GameSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Game
+     */
+    omit?: GameOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: GameInclude<ExtArgs> | null
+    where?: GameWhereInput
+    orderBy?: GameOrderByWithRelationInput | GameOrderByWithRelationInput[]
+    cursor?: GameWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: GameScalarFieldEnum | GameScalarFieldEnum[]
+  }
+
+  /**
    * Match without action
    */
   export type MatchDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -5908,6 +6231,1083 @@ export namespace Prisma {
 
 
   /**
+   * Model Game
+   */
+
+  export type AggregateGame = {
+    _count: GameCountAggregateOutputType | null
+    _avg: GameAvgAggregateOutputType | null
+    _sum: GameSumAggregateOutputType | null
+    _min: GameMinAggregateOutputType | null
+    _max: GameMaxAggregateOutputType | null
+  }
+
+  export type GameAvgAggregateOutputType = {
+    gameNumber: number | null
+  }
+
+  export type GameSumAggregateOutputType = {
+    gameNumber: number | null
+  }
+
+  export type GameMinAggregateOutputType = {
+    id: string | null
+    matchId: string | null
+    gameNumber: number | null
+    result: string | null
+  }
+
+  export type GameMaxAggregateOutputType = {
+    id: string | null
+    matchId: string | null
+    gameNumber: number | null
+    result: string | null
+  }
+
+  export type GameCountAggregateOutputType = {
+    id: number
+    matchId: number
+    gameNumber: number
+    result: number
+    _all: number
+  }
+
+
+  export type GameAvgAggregateInputType = {
+    gameNumber?: true
+  }
+
+  export type GameSumAggregateInputType = {
+    gameNumber?: true
+  }
+
+  export type GameMinAggregateInputType = {
+    id?: true
+    matchId?: true
+    gameNumber?: true
+    result?: true
+  }
+
+  export type GameMaxAggregateInputType = {
+    id?: true
+    matchId?: true
+    gameNumber?: true
+    result?: true
+  }
+
+  export type GameCountAggregateInputType = {
+    id?: true
+    matchId?: true
+    gameNumber?: true
+    result?: true
+    _all?: true
+  }
+
+  export type GameAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Game to aggregate.
+     */
+    where?: GameWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Games to fetch.
+     */
+    orderBy?: GameOrderByWithRelationInput | GameOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: GameWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Games from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Games.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned Games
+    **/
+    _count?: true | GameCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: GameAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: GameSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: GameMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: GameMaxAggregateInputType
+  }
+
+  export type GetGameAggregateType<T extends GameAggregateArgs> = {
+        [P in keyof T & keyof AggregateGame]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateGame[P]>
+      : GetScalarType<T[P], AggregateGame[P]>
+  }
+
+
+
+
+  export type GameGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: GameWhereInput
+    orderBy?: GameOrderByWithAggregationInput | GameOrderByWithAggregationInput[]
+    by: GameScalarFieldEnum[] | GameScalarFieldEnum
+    having?: GameScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: GameCountAggregateInputType | true
+    _avg?: GameAvgAggregateInputType
+    _sum?: GameSumAggregateInputType
+    _min?: GameMinAggregateInputType
+    _max?: GameMaxAggregateInputType
+  }
+
+  export type GameGroupByOutputType = {
+    id: string
+    matchId: string
+    gameNumber: number
+    result: string
+    _count: GameCountAggregateOutputType | null
+    _avg: GameAvgAggregateOutputType | null
+    _sum: GameSumAggregateOutputType | null
+    _min: GameMinAggregateOutputType | null
+    _max: GameMaxAggregateOutputType | null
+  }
+
+  type GetGameGroupByPayload<T extends GameGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<GameGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof GameGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], GameGroupByOutputType[P]>
+            : GetScalarType<T[P], GameGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type GameSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    matchId?: boolean
+    gameNumber?: boolean
+    result?: boolean
+    match?: boolean | MatchDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["game"]>
+
+  export type GameSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    matchId?: boolean
+    gameNumber?: boolean
+    result?: boolean
+    match?: boolean | MatchDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["game"]>
+
+  export type GameSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    matchId?: boolean
+    gameNumber?: boolean
+    result?: boolean
+    match?: boolean | MatchDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["game"]>
+
+  export type GameSelectScalar = {
+    id?: boolean
+    matchId?: boolean
+    gameNumber?: boolean
+    result?: boolean
+  }
+
+  export type GameOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "matchId" | "gameNumber" | "result", ExtArgs["result"]["game"]>
+  export type GameInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    match?: boolean | MatchDefaultArgs<ExtArgs>
+  }
+  export type GameIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    match?: boolean | MatchDefaultArgs<ExtArgs>
+  }
+  export type GameIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    match?: boolean | MatchDefaultArgs<ExtArgs>
+  }
+
+  export type $GamePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "Game"
+    objects: {
+      match: Prisma.$MatchPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      matchId: string
+      gameNumber: number
+      result: string
+    }, ExtArgs["result"]["game"]>
+    composites: {}
+  }
+
+  type GameGetPayload<S extends boolean | null | undefined | GameDefaultArgs> = $Result.GetResult<Prisma.$GamePayload, S>
+
+  type GameCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<GameFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: GameCountAggregateInputType | true
+    }
+
+  export interface GameDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Game'], meta: { name: 'Game' } }
+    /**
+     * Find zero or one Game that matches the filter.
+     * @param {GameFindUniqueArgs} args - Arguments to find a Game
+     * @example
+     * // Get one Game
+     * const game = await prisma.game.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends GameFindUniqueArgs>(args: SelectSubset<T, GameFindUniqueArgs<ExtArgs>>): Prisma__GameClient<$Result.GetResult<Prisma.$GamePayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one Game that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {GameFindUniqueOrThrowArgs} args - Arguments to find a Game
+     * @example
+     * // Get one Game
+     * const game = await prisma.game.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends GameFindUniqueOrThrowArgs>(args: SelectSubset<T, GameFindUniqueOrThrowArgs<ExtArgs>>): Prisma__GameClient<$Result.GetResult<Prisma.$GamePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Game that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {GameFindFirstArgs} args - Arguments to find a Game
+     * @example
+     * // Get one Game
+     * const game = await prisma.game.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends GameFindFirstArgs>(args?: SelectSubset<T, GameFindFirstArgs<ExtArgs>>): Prisma__GameClient<$Result.GetResult<Prisma.$GamePayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Game that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {GameFindFirstOrThrowArgs} args - Arguments to find a Game
+     * @example
+     * // Get one Game
+     * const game = await prisma.game.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends GameFindFirstOrThrowArgs>(args?: SelectSubset<T, GameFindFirstOrThrowArgs<ExtArgs>>): Prisma__GameClient<$Result.GetResult<Prisma.$GamePayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more Games that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {GameFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all Games
+     * const games = await prisma.game.findMany()
+     * 
+     * // Get first 10 Games
+     * const games = await prisma.game.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const gameWithIdOnly = await prisma.game.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends GameFindManyArgs>(args?: SelectSubset<T, GameFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$GamePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a Game.
+     * @param {GameCreateArgs} args - Arguments to create a Game.
+     * @example
+     * // Create one Game
+     * const Game = await prisma.game.create({
+     *   data: {
+     *     // ... data to create a Game
+     *   }
+     * })
+     * 
+     */
+    create<T extends GameCreateArgs>(args: SelectSubset<T, GameCreateArgs<ExtArgs>>): Prisma__GameClient<$Result.GetResult<Prisma.$GamePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many Games.
+     * @param {GameCreateManyArgs} args - Arguments to create many Games.
+     * @example
+     * // Create many Games
+     * const game = await prisma.game.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends GameCreateManyArgs>(args?: SelectSubset<T, GameCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many Games and returns the data saved in the database.
+     * @param {GameCreateManyAndReturnArgs} args - Arguments to create many Games.
+     * @example
+     * // Create many Games
+     * const game = await prisma.game.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many Games and only return the `id`
+     * const gameWithIdOnly = await prisma.game.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends GameCreateManyAndReturnArgs>(args?: SelectSubset<T, GameCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$GamePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a Game.
+     * @param {GameDeleteArgs} args - Arguments to delete one Game.
+     * @example
+     * // Delete one Game
+     * const Game = await prisma.game.delete({
+     *   where: {
+     *     // ... filter to delete one Game
+     *   }
+     * })
+     * 
+     */
+    delete<T extends GameDeleteArgs>(args: SelectSubset<T, GameDeleteArgs<ExtArgs>>): Prisma__GameClient<$Result.GetResult<Prisma.$GamePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one Game.
+     * @param {GameUpdateArgs} args - Arguments to update one Game.
+     * @example
+     * // Update one Game
+     * const game = await prisma.game.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends GameUpdateArgs>(args: SelectSubset<T, GameUpdateArgs<ExtArgs>>): Prisma__GameClient<$Result.GetResult<Prisma.$GamePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more Games.
+     * @param {GameDeleteManyArgs} args - Arguments to filter Games to delete.
+     * @example
+     * // Delete a few Games
+     * const { count } = await prisma.game.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends GameDeleteManyArgs>(args?: SelectSubset<T, GameDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Games.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {GameUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many Games
+     * const game = await prisma.game.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends GameUpdateManyArgs>(args: SelectSubset<T, GameUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Games and returns the data updated in the database.
+     * @param {GameUpdateManyAndReturnArgs} args - Arguments to update many Games.
+     * @example
+     * // Update many Games
+     * const game = await prisma.game.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more Games and only return the `id`
+     * const gameWithIdOnly = await prisma.game.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends GameUpdateManyAndReturnArgs>(args: SelectSubset<T, GameUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$GamePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one Game.
+     * @param {GameUpsertArgs} args - Arguments to update or create a Game.
+     * @example
+     * // Update or create a Game
+     * const game = await prisma.game.upsert({
+     *   create: {
+     *     // ... data to create a Game
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the Game we want to update
+     *   }
+     * })
+     */
+    upsert<T extends GameUpsertArgs>(args: SelectSubset<T, GameUpsertArgs<ExtArgs>>): Prisma__GameClient<$Result.GetResult<Prisma.$GamePayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of Games.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {GameCountArgs} args - Arguments to filter Games to count.
+     * @example
+     * // Count the number of Games
+     * const count = await prisma.game.count({
+     *   where: {
+     *     // ... the filter for the Games we want to count
+     *   }
+     * })
+    **/
+    count<T extends GameCountArgs>(
+      args?: Subset<T, GameCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], GameCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a Game.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {GameAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends GameAggregateArgs>(args: Subset<T, GameAggregateArgs>): Prisma.PrismaPromise<GetGameAggregateType<T>>
+
+    /**
+     * Group by Game.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {GameGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends GameGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: GameGroupByArgs['orderBy'] }
+        : { orderBy?: GameGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, GameGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetGameGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the Game model
+   */
+  readonly fields: GameFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for Game.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__GameClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    match<T extends MatchDefaultArgs<ExtArgs> = {}>(args?: Subset<T, MatchDefaultArgs<ExtArgs>>): Prisma__MatchClient<$Result.GetResult<Prisma.$MatchPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the Game model
+   */
+  interface GameFieldRefs {
+    readonly id: FieldRef<"Game", 'String'>
+    readonly matchId: FieldRef<"Game", 'String'>
+    readonly gameNumber: FieldRef<"Game", 'Int'>
+    readonly result: FieldRef<"Game", 'String'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * Game findUnique
+   */
+  export type GameFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Game
+     */
+    select?: GameSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Game
+     */
+    omit?: GameOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: GameInclude<ExtArgs> | null
+    /**
+     * Filter, which Game to fetch.
+     */
+    where: GameWhereUniqueInput
+  }
+
+  /**
+   * Game findUniqueOrThrow
+   */
+  export type GameFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Game
+     */
+    select?: GameSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Game
+     */
+    omit?: GameOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: GameInclude<ExtArgs> | null
+    /**
+     * Filter, which Game to fetch.
+     */
+    where: GameWhereUniqueInput
+  }
+
+  /**
+   * Game findFirst
+   */
+  export type GameFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Game
+     */
+    select?: GameSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Game
+     */
+    omit?: GameOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: GameInclude<ExtArgs> | null
+    /**
+     * Filter, which Game to fetch.
+     */
+    where?: GameWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Games to fetch.
+     */
+    orderBy?: GameOrderByWithRelationInput | GameOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Games.
+     */
+    cursor?: GameWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Games from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Games.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Games.
+     */
+    distinct?: GameScalarFieldEnum | GameScalarFieldEnum[]
+  }
+
+  /**
+   * Game findFirstOrThrow
+   */
+  export type GameFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Game
+     */
+    select?: GameSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Game
+     */
+    omit?: GameOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: GameInclude<ExtArgs> | null
+    /**
+     * Filter, which Game to fetch.
+     */
+    where?: GameWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Games to fetch.
+     */
+    orderBy?: GameOrderByWithRelationInput | GameOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Games.
+     */
+    cursor?: GameWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Games from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Games.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Games.
+     */
+    distinct?: GameScalarFieldEnum | GameScalarFieldEnum[]
+  }
+
+  /**
+   * Game findMany
+   */
+  export type GameFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Game
+     */
+    select?: GameSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Game
+     */
+    omit?: GameOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: GameInclude<ExtArgs> | null
+    /**
+     * Filter, which Games to fetch.
+     */
+    where?: GameWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Games to fetch.
+     */
+    orderBy?: GameOrderByWithRelationInput | GameOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing Games.
+     */
+    cursor?: GameWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Games from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Games.
+     */
+    skip?: number
+    distinct?: GameScalarFieldEnum | GameScalarFieldEnum[]
+  }
+
+  /**
+   * Game create
+   */
+  export type GameCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Game
+     */
+    select?: GameSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Game
+     */
+    omit?: GameOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: GameInclude<ExtArgs> | null
+    /**
+     * The data needed to create a Game.
+     */
+    data: XOR<GameCreateInput, GameUncheckedCreateInput>
+  }
+
+  /**
+   * Game createMany
+   */
+  export type GameCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many Games.
+     */
+    data: GameCreateManyInput | GameCreateManyInput[]
+  }
+
+  /**
+   * Game createManyAndReturn
+   */
+  export type GameCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Game
+     */
+    select?: GameSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Game
+     */
+    omit?: GameOmit<ExtArgs> | null
+    /**
+     * The data used to create many Games.
+     */
+    data: GameCreateManyInput | GameCreateManyInput[]
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: GameIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * Game update
+   */
+  export type GameUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Game
+     */
+    select?: GameSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Game
+     */
+    omit?: GameOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: GameInclude<ExtArgs> | null
+    /**
+     * The data needed to update a Game.
+     */
+    data: XOR<GameUpdateInput, GameUncheckedUpdateInput>
+    /**
+     * Choose, which Game to update.
+     */
+    where: GameWhereUniqueInput
+  }
+
+  /**
+   * Game updateMany
+   */
+  export type GameUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update Games.
+     */
+    data: XOR<GameUpdateManyMutationInput, GameUncheckedUpdateManyInput>
+    /**
+     * Filter which Games to update
+     */
+    where?: GameWhereInput
+    /**
+     * Limit how many Games to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * Game updateManyAndReturn
+   */
+  export type GameUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Game
+     */
+    select?: GameSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Game
+     */
+    omit?: GameOmit<ExtArgs> | null
+    /**
+     * The data used to update Games.
+     */
+    data: XOR<GameUpdateManyMutationInput, GameUncheckedUpdateManyInput>
+    /**
+     * Filter which Games to update
+     */
+    where?: GameWhereInput
+    /**
+     * Limit how many Games to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: GameIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * Game upsert
+   */
+  export type GameUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Game
+     */
+    select?: GameSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Game
+     */
+    omit?: GameOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: GameInclude<ExtArgs> | null
+    /**
+     * The filter to search for the Game to update in case it exists.
+     */
+    where: GameWhereUniqueInput
+    /**
+     * In case the Game found by the `where` argument doesn't exist, create a new Game with this data.
+     */
+    create: XOR<GameCreateInput, GameUncheckedCreateInput>
+    /**
+     * In case the Game was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<GameUpdateInput, GameUncheckedUpdateInput>
+  }
+
+  /**
+   * Game delete
+   */
+  export type GameDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Game
+     */
+    select?: GameSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Game
+     */
+    omit?: GameOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: GameInclude<ExtArgs> | null
+    /**
+     * Filter which Game to delete.
+     */
+    where: GameWhereUniqueInput
+  }
+
+  /**
+   * Game deleteMany
+   */
+  export type GameDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Games to delete
+     */
+    where?: GameWhereInput
+    /**
+     * Limit how many Games to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * Game without action
+   */
+  export type GameDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Game
+     */
+    select?: GameSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Game
+     */
+    omit?: GameOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: GameInclude<ExtArgs> | null
+  }
+
+
+  /**
    * Enums
    */
 
@@ -5923,6 +7323,8 @@ export namespace Prisma {
     name: 'name',
     email: 'email',
     password: 'password',
+    role: 'role',
+    rating: 'rating',
     createdAt: 'createdAt'
   };
 
@@ -5951,7 +7353,8 @@ export namespace Prisma {
     losses: 'losses',
     isEliminated: 'isEliminated',
     bracket: 'bracket',
-    tournamentId: 'tournamentId'
+    tournamentId: 'tournamentId',
+    userId: 'userId'
   };
 
   export type ParticipantScalarFieldEnum = (typeof ParticipantScalarFieldEnum)[keyof typeof ParticipantScalarFieldEnum]
@@ -5967,10 +7370,22 @@ export namespace Prisma {
     winnerId: 'winnerId',
     tournamentId: 'tournamentId',
     player1Id: 'player1Id',
-    player2Id: 'player2Id'
+    player2Id: 'player2Id',
+    ratingChangeP1: 'ratingChangeP1',
+    ratingChangeP2: 'ratingChangeP2'
   };
 
   export type MatchScalarFieldEnum = (typeof MatchScalarFieldEnum)[keyof typeof MatchScalarFieldEnum]
+
+
+  export const GameScalarFieldEnum: {
+    id: 'id',
+    matchId: 'matchId',
+    gameNumber: 'gameNumber',
+    result: 'result'
+  };
+
+  export type GameScalarFieldEnum = (typeof GameScalarFieldEnum)[keyof typeof GameScalarFieldEnum]
 
 
   export const SortOrder: {
@@ -6002,16 +7417,16 @@ export namespace Prisma {
 
 
   /**
-   * Reference to a field of type 'DateTime'
+   * Reference to a field of type 'Int'
    */
-  export type DateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime'>
+  export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int'>
     
 
 
   /**
-   * Reference to a field of type 'Int'
+   * Reference to a field of type 'DateTime'
    */
-  export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int'>
+  export type DateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime'>
     
 
 
@@ -6040,8 +7455,11 @@ export namespace Prisma {
     name?: StringNullableFilter<"User"> | string | null
     email?: StringFilter<"User"> | string
     password?: StringFilter<"User"> | string
+    role?: StringFilter<"User"> | string
+    rating?: IntFilter<"User"> | number
     createdAt?: DateTimeFilter<"User"> | Date | string
     tournaments?: TournamentListRelationFilter
+    participants?: ParticipantListRelationFilter
   }
 
   export type UserOrderByWithRelationInput = {
@@ -6049,8 +7467,11 @@ export namespace Prisma {
     name?: SortOrderInput | SortOrder
     email?: SortOrder
     password?: SortOrder
+    role?: SortOrder
+    rating?: SortOrder
     createdAt?: SortOrder
     tournaments?: TournamentOrderByRelationAggregateInput
+    participants?: ParticipantOrderByRelationAggregateInput
   }
 
   export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -6061,8 +7482,11 @@ export namespace Prisma {
     NOT?: UserWhereInput | UserWhereInput[]
     name?: StringNullableFilter<"User"> | string | null
     password?: StringFilter<"User"> | string
+    role?: StringFilter<"User"> | string
+    rating?: IntFilter<"User"> | number
     createdAt?: DateTimeFilter<"User"> | Date | string
     tournaments?: TournamentListRelationFilter
+    participants?: ParticipantListRelationFilter
   }, "id" | "email">
 
   export type UserOrderByWithAggregationInput = {
@@ -6070,10 +7494,14 @@ export namespace Prisma {
     name?: SortOrderInput | SortOrder
     email?: SortOrder
     password?: SortOrder
+    role?: SortOrder
+    rating?: SortOrder
     createdAt?: SortOrder
     _count?: UserCountOrderByAggregateInput
+    _avg?: UserAvgOrderByAggregateInput
     _max?: UserMaxOrderByAggregateInput
     _min?: UserMinOrderByAggregateInput
+    _sum?: UserSumOrderByAggregateInput
   }
 
   export type UserScalarWhereWithAggregatesInput = {
@@ -6084,6 +7512,8 @@ export namespace Prisma {
     name?: StringNullableWithAggregatesFilter<"User"> | string | null
     email?: StringWithAggregatesFilter<"User"> | string
     password?: StringWithAggregatesFilter<"User"> | string
+    role?: StringWithAggregatesFilter<"User"> | string
+    rating?: IntWithAggregatesFilter<"User"> | number
     createdAt?: DateTimeWithAggregatesFilter<"User"> | Date | string
   }
 
@@ -6177,7 +7607,9 @@ export namespace Prisma {
     isEliminated?: BoolFilter<"Participant"> | boolean
     bracket?: StringFilter<"Participant"> | string
     tournamentId?: StringFilter<"Participant"> | string
+    userId?: StringNullableFilter<"Participant"> | string | null
     tournament?: XOR<TournamentScalarRelationFilter, TournamentWhereInput>
+    user?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
     matchesAsP1?: MatchListRelationFilter
     matchesAsP2?: MatchListRelationFilter
   }
@@ -6191,7 +7623,9 @@ export namespace Prisma {
     isEliminated?: SortOrder
     bracket?: SortOrder
     tournamentId?: SortOrder
+    userId?: SortOrderInput | SortOrder
     tournament?: TournamentOrderByWithRelationInput
+    user?: UserOrderByWithRelationInput
     matchesAsP1?: MatchOrderByRelationAggregateInput
     matchesAsP2?: MatchOrderByRelationAggregateInput
   }
@@ -6208,7 +7642,9 @@ export namespace Prisma {
     isEliminated?: BoolFilter<"Participant"> | boolean
     bracket?: StringFilter<"Participant"> | string
     tournamentId?: StringFilter<"Participant"> | string
+    userId?: StringNullableFilter<"Participant"> | string | null
     tournament?: XOR<TournamentScalarRelationFilter, TournamentWhereInput>
+    user?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
     matchesAsP1?: MatchListRelationFilter
     matchesAsP2?: MatchListRelationFilter
   }, "id">
@@ -6222,6 +7658,7 @@ export namespace Prisma {
     isEliminated?: SortOrder
     bracket?: SortOrder
     tournamentId?: SortOrder
+    userId?: SortOrderInput | SortOrder
     _count?: ParticipantCountOrderByAggregateInput
     _avg?: ParticipantAvgOrderByAggregateInput
     _max?: ParticipantMaxOrderByAggregateInput
@@ -6241,6 +7678,7 @@ export namespace Prisma {
     isEliminated?: BoolWithAggregatesFilter<"Participant"> | boolean
     bracket?: StringWithAggregatesFilter<"Participant"> | string
     tournamentId?: StringWithAggregatesFilter<"Participant"> | string
+    userId?: StringNullableWithAggregatesFilter<"Participant"> | string | null
   }
 
   export type MatchWhereInput = {
@@ -6257,9 +7695,12 @@ export namespace Prisma {
     tournamentId?: StringFilter<"Match"> | string
     player1Id?: StringNullableFilter<"Match"> | string | null
     player2Id?: StringNullableFilter<"Match"> | string | null
+    ratingChangeP1?: IntNullableFilter<"Match"> | number | null
+    ratingChangeP2?: IntNullableFilter<"Match"> | number | null
     tournament?: XOR<TournamentScalarRelationFilter, TournamentWhereInput>
     player1?: XOR<ParticipantNullableScalarRelationFilter, ParticipantWhereInput> | null
     player2?: XOR<ParticipantNullableScalarRelationFilter, ParticipantWhereInput> | null
+    games?: GameListRelationFilter
   }
 
   export type MatchOrderByWithRelationInput = {
@@ -6273,9 +7714,12 @@ export namespace Prisma {
     tournamentId?: SortOrder
     player1Id?: SortOrderInput | SortOrder
     player2Id?: SortOrderInput | SortOrder
+    ratingChangeP1?: SortOrderInput | SortOrder
+    ratingChangeP2?: SortOrderInput | SortOrder
     tournament?: TournamentOrderByWithRelationInput
     player1?: ParticipantOrderByWithRelationInput
     player2?: ParticipantOrderByWithRelationInput
+    games?: GameOrderByRelationAggregateInput
   }
 
   export type MatchWhereUniqueInput = Prisma.AtLeast<{
@@ -6292,9 +7736,12 @@ export namespace Prisma {
     tournamentId?: StringFilter<"Match"> | string
     player1Id?: StringNullableFilter<"Match"> | string | null
     player2Id?: StringNullableFilter<"Match"> | string | null
+    ratingChangeP1?: IntNullableFilter<"Match"> | number | null
+    ratingChangeP2?: IntNullableFilter<"Match"> | number | null
     tournament?: XOR<TournamentScalarRelationFilter, TournamentWhereInput>
     player1?: XOR<ParticipantNullableScalarRelationFilter, ParticipantWhereInput> | null
     player2?: XOR<ParticipantNullableScalarRelationFilter, ParticipantWhereInput> | null
+    games?: GameListRelationFilter
   }, "id">
 
   export type MatchOrderByWithAggregationInput = {
@@ -6308,6 +7755,8 @@ export namespace Prisma {
     tournamentId?: SortOrder
     player1Id?: SortOrderInput | SortOrder
     player2Id?: SortOrderInput | SortOrder
+    ratingChangeP1?: SortOrderInput | SortOrder
+    ratingChangeP2?: SortOrderInput | SortOrder
     _count?: MatchCountOrderByAggregateInput
     _avg?: MatchAvgOrderByAggregateInput
     _max?: MatchMaxOrderByAggregateInput
@@ -6329,6 +7778,60 @@ export namespace Prisma {
     tournamentId?: StringWithAggregatesFilter<"Match"> | string
     player1Id?: StringNullableWithAggregatesFilter<"Match"> | string | null
     player2Id?: StringNullableWithAggregatesFilter<"Match"> | string | null
+    ratingChangeP1?: IntNullableWithAggregatesFilter<"Match"> | number | null
+    ratingChangeP2?: IntNullableWithAggregatesFilter<"Match"> | number | null
+  }
+
+  export type GameWhereInput = {
+    AND?: GameWhereInput | GameWhereInput[]
+    OR?: GameWhereInput[]
+    NOT?: GameWhereInput | GameWhereInput[]
+    id?: StringFilter<"Game"> | string
+    matchId?: StringFilter<"Game"> | string
+    gameNumber?: IntFilter<"Game"> | number
+    result?: StringFilter<"Game"> | string
+    match?: XOR<MatchScalarRelationFilter, MatchWhereInput>
+  }
+
+  export type GameOrderByWithRelationInput = {
+    id?: SortOrder
+    matchId?: SortOrder
+    gameNumber?: SortOrder
+    result?: SortOrder
+    match?: MatchOrderByWithRelationInput
+  }
+
+  export type GameWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: GameWhereInput | GameWhereInput[]
+    OR?: GameWhereInput[]
+    NOT?: GameWhereInput | GameWhereInput[]
+    matchId?: StringFilter<"Game"> | string
+    gameNumber?: IntFilter<"Game"> | number
+    result?: StringFilter<"Game"> | string
+    match?: XOR<MatchScalarRelationFilter, MatchWhereInput>
+  }, "id">
+
+  export type GameOrderByWithAggregationInput = {
+    id?: SortOrder
+    matchId?: SortOrder
+    gameNumber?: SortOrder
+    result?: SortOrder
+    _count?: GameCountOrderByAggregateInput
+    _avg?: GameAvgOrderByAggregateInput
+    _max?: GameMaxOrderByAggregateInput
+    _min?: GameMinOrderByAggregateInput
+    _sum?: GameSumOrderByAggregateInput
+  }
+
+  export type GameScalarWhereWithAggregatesInput = {
+    AND?: GameScalarWhereWithAggregatesInput | GameScalarWhereWithAggregatesInput[]
+    OR?: GameScalarWhereWithAggregatesInput[]
+    NOT?: GameScalarWhereWithAggregatesInput | GameScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"Game"> | string
+    matchId?: StringWithAggregatesFilter<"Game"> | string
+    gameNumber?: IntWithAggregatesFilter<"Game"> | number
+    result?: StringWithAggregatesFilter<"Game"> | string
   }
 
   export type UserCreateInput = {
@@ -6336,8 +7839,11 @@ export namespace Prisma {
     name?: string | null
     email: string
     password: string
+    role?: string
+    rating?: number
     createdAt?: Date | string
     tournaments?: TournamentCreateNestedManyWithoutUserInput
+    participants?: ParticipantCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateInput = {
@@ -6345,8 +7851,11 @@ export namespace Prisma {
     name?: string | null
     email: string
     password: string
+    role?: string
+    rating?: number
     createdAt?: Date | string
     tournaments?: TournamentUncheckedCreateNestedManyWithoutUserInput
+    participants?: ParticipantUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserUpdateInput = {
@@ -6354,8 +7863,11 @@ export namespace Prisma {
     name?: NullableStringFieldUpdateOperationsInput | string | null
     email?: StringFieldUpdateOperationsInput | string
     password?: StringFieldUpdateOperationsInput | string
+    role?: StringFieldUpdateOperationsInput | string
+    rating?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     tournaments?: TournamentUpdateManyWithoutUserNestedInput
+    participants?: ParticipantUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateInput = {
@@ -6363,8 +7875,11 @@ export namespace Prisma {
     name?: NullableStringFieldUpdateOperationsInput | string | null
     email?: StringFieldUpdateOperationsInput | string
     password?: StringFieldUpdateOperationsInput | string
+    role?: StringFieldUpdateOperationsInput | string
+    rating?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     tournaments?: TournamentUncheckedUpdateManyWithoutUserNestedInput
+    participants?: ParticipantUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateManyInput = {
@@ -6372,6 +7887,8 @@ export namespace Prisma {
     name?: string | null
     email: string
     password: string
+    role?: string
+    rating?: number
     createdAt?: Date | string
   }
 
@@ -6380,6 +7897,8 @@ export namespace Prisma {
     name?: NullableStringFieldUpdateOperationsInput | string | null
     email?: StringFieldUpdateOperationsInput | string
     password?: StringFieldUpdateOperationsInput | string
+    role?: StringFieldUpdateOperationsInput | string
+    rating?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -6388,6 +7907,8 @@ export namespace Prisma {
     name?: NullableStringFieldUpdateOperationsInput | string | null
     email?: StringFieldUpdateOperationsInput | string
     password?: StringFieldUpdateOperationsInput | string
+    role?: StringFieldUpdateOperationsInput | string
+    rating?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -6484,6 +8005,7 @@ export namespace Prisma {
     isEliminated?: boolean
     bracket?: string
     tournament: TournamentCreateNestedOneWithoutParticipantsInput
+    user?: UserCreateNestedOneWithoutParticipantsInput
     matchesAsP1?: MatchCreateNestedManyWithoutPlayer1Input
     matchesAsP2?: MatchCreateNestedManyWithoutPlayer2Input
   }
@@ -6497,6 +8019,7 @@ export namespace Prisma {
     isEliminated?: boolean
     bracket?: string
     tournamentId: string
+    userId?: string | null
     matchesAsP1?: MatchUncheckedCreateNestedManyWithoutPlayer1Input
     matchesAsP2?: MatchUncheckedCreateNestedManyWithoutPlayer2Input
   }
@@ -6510,6 +8033,7 @@ export namespace Prisma {
     isEliminated?: BoolFieldUpdateOperationsInput | boolean
     bracket?: StringFieldUpdateOperationsInput | string
     tournament?: TournamentUpdateOneRequiredWithoutParticipantsNestedInput
+    user?: UserUpdateOneWithoutParticipantsNestedInput
     matchesAsP1?: MatchUpdateManyWithoutPlayer1NestedInput
     matchesAsP2?: MatchUpdateManyWithoutPlayer2NestedInput
   }
@@ -6523,6 +8047,7 @@ export namespace Prisma {
     isEliminated?: BoolFieldUpdateOperationsInput | boolean
     bracket?: StringFieldUpdateOperationsInput | string
     tournamentId?: StringFieldUpdateOperationsInput | string
+    userId?: NullableStringFieldUpdateOperationsInput | string | null
     matchesAsP1?: MatchUncheckedUpdateManyWithoutPlayer1NestedInput
     matchesAsP2?: MatchUncheckedUpdateManyWithoutPlayer2NestedInput
   }
@@ -6536,6 +8061,7 @@ export namespace Prisma {
     isEliminated?: boolean
     bracket?: string
     tournamentId: string
+    userId?: string | null
   }
 
   export type ParticipantUpdateManyMutationInput = {
@@ -6557,6 +8083,7 @@ export namespace Prisma {
     isEliminated?: BoolFieldUpdateOperationsInput | boolean
     bracket?: StringFieldUpdateOperationsInput | string
     tournamentId?: StringFieldUpdateOperationsInput | string
+    userId?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type MatchCreateInput = {
@@ -6567,9 +8094,12 @@ export namespace Prisma {
     scoreP1?: number | null
     scoreP2?: number | null
     winnerId?: string | null
+    ratingChangeP1?: number | null
+    ratingChangeP2?: number | null
     tournament: TournamentCreateNestedOneWithoutMatchesInput
     player1?: ParticipantCreateNestedOneWithoutMatchesAsP1Input
     player2?: ParticipantCreateNestedOneWithoutMatchesAsP2Input
+    games?: GameCreateNestedManyWithoutMatchInput
   }
 
   export type MatchUncheckedCreateInput = {
@@ -6583,6 +8113,9 @@ export namespace Prisma {
     tournamentId: string
     player1Id?: string | null
     player2Id?: string | null
+    ratingChangeP1?: number | null
+    ratingChangeP2?: number | null
+    games?: GameUncheckedCreateNestedManyWithoutMatchInput
   }
 
   export type MatchUpdateInput = {
@@ -6593,9 +8126,12 @@ export namespace Prisma {
     scoreP1?: NullableFloatFieldUpdateOperationsInput | number | null
     scoreP2?: NullableFloatFieldUpdateOperationsInput | number | null
     winnerId?: NullableStringFieldUpdateOperationsInput | string | null
+    ratingChangeP1?: NullableIntFieldUpdateOperationsInput | number | null
+    ratingChangeP2?: NullableIntFieldUpdateOperationsInput | number | null
     tournament?: TournamentUpdateOneRequiredWithoutMatchesNestedInput
     player1?: ParticipantUpdateOneWithoutMatchesAsP1NestedInput
     player2?: ParticipantUpdateOneWithoutMatchesAsP2NestedInput
+    games?: GameUpdateManyWithoutMatchNestedInput
   }
 
   export type MatchUncheckedUpdateInput = {
@@ -6609,6 +8145,9 @@ export namespace Prisma {
     tournamentId?: StringFieldUpdateOperationsInput | string
     player1Id?: NullableStringFieldUpdateOperationsInput | string | null
     player2Id?: NullableStringFieldUpdateOperationsInput | string | null
+    ratingChangeP1?: NullableIntFieldUpdateOperationsInput | number | null
+    ratingChangeP2?: NullableIntFieldUpdateOperationsInput | number | null
+    games?: GameUncheckedUpdateManyWithoutMatchNestedInput
   }
 
   export type MatchCreateManyInput = {
@@ -6622,6 +8161,8 @@ export namespace Prisma {
     tournamentId: string
     player1Id?: string | null
     player2Id?: string | null
+    ratingChangeP1?: number | null
+    ratingChangeP2?: number | null
   }
 
   export type MatchUpdateManyMutationInput = {
@@ -6632,6 +8173,8 @@ export namespace Prisma {
     scoreP1?: NullableFloatFieldUpdateOperationsInput | number | null
     scoreP2?: NullableFloatFieldUpdateOperationsInput | number | null
     winnerId?: NullableStringFieldUpdateOperationsInput | string | null
+    ratingChangeP1?: NullableIntFieldUpdateOperationsInput | number | null
+    ratingChangeP2?: NullableIntFieldUpdateOperationsInput | number | null
   }
 
   export type MatchUncheckedUpdateManyInput = {
@@ -6645,6 +8188,56 @@ export namespace Prisma {
     tournamentId?: StringFieldUpdateOperationsInput | string
     player1Id?: NullableStringFieldUpdateOperationsInput | string | null
     player2Id?: NullableStringFieldUpdateOperationsInput | string | null
+    ratingChangeP1?: NullableIntFieldUpdateOperationsInput | number | null
+    ratingChangeP2?: NullableIntFieldUpdateOperationsInput | number | null
+  }
+
+  export type GameCreateInput = {
+    id?: string
+    gameNumber: number
+    result: string
+    match: MatchCreateNestedOneWithoutGamesInput
+  }
+
+  export type GameUncheckedCreateInput = {
+    id?: string
+    matchId: string
+    gameNumber: number
+    result: string
+  }
+
+  export type GameUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    gameNumber?: IntFieldUpdateOperationsInput | number
+    result?: StringFieldUpdateOperationsInput | string
+    match?: MatchUpdateOneRequiredWithoutGamesNestedInput
+  }
+
+  export type GameUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    matchId?: StringFieldUpdateOperationsInput | string
+    gameNumber?: IntFieldUpdateOperationsInput | number
+    result?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type GameCreateManyInput = {
+    id?: string
+    matchId: string
+    gameNumber: number
+    result: string
+  }
+
+  export type GameUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    gameNumber?: IntFieldUpdateOperationsInput | number
+    result?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type GameUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    matchId?: StringFieldUpdateOperationsInput | string
+    gameNumber?: IntFieldUpdateOperationsInput | number
+    result?: StringFieldUpdateOperationsInput | string
   }
 
   export type StringFilter<$PrismaModel = never> = {
@@ -6675,6 +8268,17 @@ export namespace Prisma {
     not?: NestedStringNullableFilter<$PrismaModel> | string | null
   }
 
+  export type IntFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel>
+    in?: number[]
+    notIn?: number[]
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntFilter<$PrismaModel> | number
+  }
+
   export type DateTimeFilter<$PrismaModel = never> = {
     equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     in?: Date[] | string[]
@@ -6692,6 +8296,12 @@ export namespace Prisma {
     none?: TournamentWhereInput
   }
 
+  export type ParticipantListRelationFilter = {
+    every?: ParticipantWhereInput
+    some?: ParticipantWhereInput
+    none?: ParticipantWhereInput
+  }
+
   export type SortOrderInput = {
     sort: SortOrder
     nulls?: NullsOrder
@@ -6701,12 +8311,22 @@ export namespace Prisma {
     _count?: SortOrder
   }
 
+  export type ParticipantOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
   export type UserCountOrderByAggregateInput = {
     id?: SortOrder
     name?: SortOrder
     email?: SortOrder
     password?: SortOrder
+    role?: SortOrder
+    rating?: SortOrder
     createdAt?: SortOrder
+  }
+
+  export type UserAvgOrderByAggregateInput = {
+    rating?: SortOrder
   }
 
   export type UserMaxOrderByAggregateInput = {
@@ -6714,6 +8334,8 @@ export namespace Prisma {
     name?: SortOrder
     email?: SortOrder
     password?: SortOrder
+    role?: SortOrder
+    rating?: SortOrder
     createdAt?: SortOrder
   }
 
@@ -6722,7 +8344,13 @@ export namespace Prisma {
     name?: SortOrder
     email?: SortOrder
     password?: SortOrder
+    role?: SortOrder
+    rating?: SortOrder
     createdAt?: SortOrder
+  }
+
+  export type UserSumOrderByAggregateInput = {
+    rating?: SortOrder
   }
 
   export type StringWithAggregatesFilter<$PrismaModel = never> = {
@@ -6759,6 +8387,22 @@ export namespace Prisma {
     _max?: NestedStringNullableFilter<$PrismaModel>
   }
 
+  export type IntWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel>
+    in?: number[]
+    notIn?: number[]
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntWithAggregatesFilter<$PrismaModel> | number
+    _count?: NestedIntFilter<$PrismaModel>
+    _avg?: NestedFloatFilter<$PrismaModel>
+    _sum?: NestedIntFilter<$PrismaModel>
+    _min?: NestedIntFilter<$PrismaModel>
+    _max?: NestedIntFilter<$PrismaModel>
+  }
+
   export type DateTimeWithAggregatesFilter<$PrismaModel = never> = {
     equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     in?: Date[] | string[]
@@ -6773,36 +8417,15 @@ export namespace Prisma {
     _max?: NestedDateTimeFilter<$PrismaModel>
   }
 
-  export type IntFilter<$PrismaModel = never> = {
-    equals?: number | IntFieldRefInput<$PrismaModel>
-    in?: number[]
-    notIn?: number[]
-    lt?: number | IntFieldRefInput<$PrismaModel>
-    lte?: number | IntFieldRefInput<$PrismaModel>
-    gt?: number | IntFieldRefInput<$PrismaModel>
-    gte?: number | IntFieldRefInput<$PrismaModel>
-    not?: NestedIntFilter<$PrismaModel> | number
-  }
-
   export type UserScalarRelationFilter = {
     is?: UserWhereInput
     isNot?: UserWhereInput
-  }
-
-  export type ParticipantListRelationFilter = {
-    every?: ParticipantWhereInput
-    some?: ParticipantWhereInput
-    none?: ParticipantWhereInput
   }
 
   export type MatchListRelationFilter = {
     every?: MatchWhereInput
     some?: MatchWhereInput
     none?: MatchWhereInput
-  }
-
-  export type ParticipantOrderByRelationAggregateInput = {
-    _count?: SortOrder
   }
 
   export type MatchOrderByRelationAggregateInput = {
@@ -6850,22 +8473,6 @@ export namespace Prisma {
     gamesPerMatch?: SortOrder
   }
 
-  export type IntWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: number | IntFieldRefInput<$PrismaModel>
-    in?: number[]
-    notIn?: number[]
-    lt?: number | IntFieldRefInput<$PrismaModel>
-    lte?: number | IntFieldRefInput<$PrismaModel>
-    gt?: number | IntFieldRefInput<$PrismaModel>
-    gte?: number | IntFieldRefInput<$PrismaModel>
-    not?: NestedIntWithAggregatesFilter<$PrismaModel> | number
-    _count?: NestedIntFilter<$PrismaModel>
-    _avg?: NestedFloatFilter<$PrismaModel>
-    _sum?: NestedIntFilter<$PrismaModel>
-    _min?: NestedIntFilter<$PrismaModel>
-    _max?: NestedIntFilter<$PrismaModel>
-  }
-
   export type BoolFilter<$PrismaModel = never> = {
     equals?: boolean | BooleanFieldRefInput<$PrismaModel>
     not?: NestedBoolFilter<$PrismaModel> | boolean
@@ -6874,6 +8481,11 @@ export namespace Prisma {
   export type TournamentScalarRelationFilter = {
     is?: TournamentWhereInput
     isNot?: TournamentWhereInput
+  }
+
+  export type UserNullableScalarRelationFilter = {
+    is?: UserWhereInput | null
+    isNot?: UserWhereInput | null
   }
 
   export type ParticipantCountOrderByAggregateInput = {
@@ -6885,6 +8497,7 @@ export namespace Prisma {
     isEliminated?: SortOrder
     bracket?: SortOrder
     tournamentId?: SortOrder
+    userId?: SortOrder
   }
 
   export type ParticipantAvgOrderByAggregateInput = {
@@ -6901,6 +8514,7 @@ export namespace Prisma {
     isEliminated?: SortOrder
     bracket?: SortOrder
     tournamentId?: SortOrder
+    userId?: SortOrder
   }
 
   export type ParticipantMinOrderByAggregateInput = {
@@ -6912,6 +8526,7 @@ export namespace Prisma {
     isEliminated?: SortOrder
     bracket?: SortOrder
     tournamentId?: SortOrder
+    userId?: SortOrder
   }
 
   export type ParticipantSumOrderByAggregateInput = {
@@ -6938,9 +8553,30 @@ export namespace Prisma {
     not?: NestedFloatNullableFilter<$PrismaModel> | number | null
   }
 
+  export type IntNullableFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel> | null
+    in?: number[] | null
+    notIn?: number[] | null
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntNullableFilter<$PrismaModel> | number | null
+  }
+
   export type ParticipantNullableScalarRelationFilter = {
     is?: ParticipantWhereInput | null
     isNot?: ParticipantWhereInput | null
+  }
+
+  export type GameListRelationFilter = {
+    every?: GameWhereInput
+    some?: GameWhereInput
+    none?: GameWhereInput
+  }
+
+  export type GameOrderByRelationAggregateInput = {
+    _count?: SortOrder
   }
 
   export type MatchCountOrderByAggregateInput = {
@@ -6954,12 +8590,16 @@ export namespace Prisma {
     tournamentId?: SortOrder
     player1Id?: SortOrder
     player2Id?: SortOrder
+    ratingChangeP1?: SortOrder
+    ratingChangeP2?: SortOrder
   }
 
   export type MatchAvgOrderByAggregateInput = {
     round?: SortOrder
     scoreP1?: SortOrder
     scoreP2?: SortOrder
+    ratingChangeP1?: SortOrder
+    ratingChangeP2?: SortOrder
   }
 
   export type MatchMaxOrderByAggregateInput = {
@@ -6973,6 +8613,8 @@ export namespace Prisma {
     tournamentId?: SortOrder
     player1Id?: SortOrder
     player2Id?: SortOrder
+    ratingChangeP1?: SortOrder
+    ratingChangeP2?: SortOrder
   }
 
   export type MatchMinOrderByAggregateInput = {
@@ -6986,12 +8628,16 @@ export namespace Prisma {
     tournamentId?: SortOrder
     player1Id?: SortOrder
     player2Id?: SortOrder
+    ratingChangeP1?: SortOrder
+    ratingChangeP2?: SortOrder
   }
 
   export type MatchSumOrderByAggregateInput = {
     round?: SortOrder
     scoreP1?: SortOrder
     scoreP2?: SortOrder
+    ratingChangeP1?: SortOrder
+    ratingChangeP2?: SortOrder
   }
 
   export type FloatNullableWithAggregatesFilter<$PrismaModel = never> = {
@@ -7010,11 +8656,68 @@ export namespace Prisma {
     _max?: NestedFloatNullableFilter<$PrismaModel>
   }
 
+  export type IntNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel> | null
+    in?: number[] | null
+    notIn?: number[] | null
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntNullableWithAggregatesFilter<$PrismaModel> | number | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _avg?: NestedFloatNullableFilter<$PrismaModel>
+    _sum?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedIntNullableFilter<$PrismaModel>
+    _max?: NestedIntNullableFilter<$PrismaModel>
+  }
+
+  export type MatchScalarRelationFilter = {
+    is?: MatchWhereInput
+    isNot?: MatchWhereInput
+  }
+
+  export type GameCountOrderByAggregateInput = {
+    id?: SortOrder
+    matchId?: SortOrder
+    gameNumber?: SortOrder
+    result?: SortOrder
+  }
+
+  export type GameAvgOrderByAggregateInput = {
+    gameNumber?: SortOrder
+  }
+
+  export type GameMaxOrderByAggregateInput = {
+    id?: SortOrder
+    matchId?: SortOrder
+    gameNumber?: SortOrder
+    result?: SortOrder
+  }
+
+  export type GameMinOrderByAggregateInput = {
+    id?: SortOrder
+    matchId?: SortOrder
+    gameNumber?: SortOrder
+    result?: SortOrder
+  }
+
+  export type GameSumOrderByAggregateInput = {
+    gameNumber?: SortOrder
+  }
+
   export type TournamentCreateNestedManyWithoutUserInput = {
     create?: XOR<TournamentCreateWithoutUserInput, TournamentUncheckedCreateWithoutUserInput> | TournamentCreateWithoutUserInput[] | TournamentUncheckedCreateWithoutUserInput[]
     connectOrCreate?: TournamentCreateOrConnectWithoutUserInput | TournamentCreateOrConnectWithoutUserInput[]
     createMany?: TournamentCreateManyUserInputEnvelope
     connect?: TournamentWhereUniqueInput | TournamentWhereUniqueInput[]
+  }
+
+  export type ParticipantCreateNestedManyWithoutUserInput = {
+    create?: XOR<ParticipantCreateWithoutUserInput, ParticipantUncheckedCreateWithoutUserInput> | ParticipantCreateWithoutUserInput[] | ParticipantUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: ParticipantCreateOrConnectWithoutUserInput | ParticipantCreateOrConnectWithoutUserInput[]
+    createMany?: ParticipantCreateManyUserInputEnvelope
+    connect?: ParticipantWhereUniqueInput | ParticipantWhereUniqueInput[]
   }
 
   export type TournamentUncheckedCreateNestedManyWithoutUserInput = {
@@ -7024,12 +8727,27 @@ export namespace Prisma {
     connect?: TournamentWhereUniqueInput | TournamentWhereUniqueInput[]
   }
 
+  export type ParticipantUncheckedCreateNestedManyWithoutUserInput = {
+    create?: XOR<ParticipantCreateWithoutUserInput, ParticipantUncheckedCreateWithoutUserInput> | ParticipantCreateWithoutUserInput[] | ParticipantUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: ParticipantCreateOrConnectWithoutUserInput | ParticipantCreateOrConnectWithoutUserInput[]
+    createMany?: ParticipantCreateManyUserInputEnvelope
+    connect?: ParticipantWhereUniqueInput | ParticipantWhereUniqueInput[]
+  }
+
   export type StringFieldUpdateOperationsInput = {
     set?: string
   }
 
   export type NullableStringFieldUpdateOperationsInput = {
     set?: string | null
+  }
+
+  export type IntFieldUpdateOperationsInput = {
+    set?: number
+    increment?: number
+    decrement?: number
+    multiply?: number
+    divide?: number
   }
 
   export type DateTimeFieldUpdateOperationsInput = {
@@ -7050,6 +8768,20 @@ export namespace Prisma {
     deleteMany?: TournamentScalarWhereInput | TournamentScalarWhereInput[]
   }
 
+  export type ParticipantUpdateManyWithoutUserNestedInput = {
+    create?: XOR<ParticipantCreateWithoutUserInput, ParticipantUncheckedCreateWithoutUserInput> | ParticipantCreateWithoutUserInput[] | ParticipantUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: ParticipantCreateOrConnectWithoutUserInput | ParticipantCreateOrConnectWithoutUserInput[]
+    upsert?: ParticipantUpsertWithWhereUniqueWithoutUserInput | ParticipantUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: ParticipantCreateManyUserInputEnvelope
+    set?: ParticipantWhereUniqueInput | ParticipantWhereUniqueInput[]
+    disconnect?: ParticipantWhereUniqueInput | ParticipantWhereUniqueInput[]
+    delete?: ParticipantWhereUniqueInput | ParticipantWhereUniqueInput[]
+    connect?: ParticipantWhereUniqueInput | ParticipantWhereUniqueInput[]
+    update?: ParticipantUpdateWithWhereUniqueWithoutUserInput | ParticipantUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: ParticipantUpdateManyWithWhereWithoutUserInput | ParticipantUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: ParticipantScalarWhereInput | ParticipantScalarWhereInput[]
+  }
+
   export type TournamentUncheckedUpdateManyWithoutUserNestedInput = {
     create?: XOR<TournamentCreateWithoutUserInput, TournamentUncheckedCreateWithoutUserInput> | TournamentCreateWithoutUserInput[] | TournamentUncheckedCreateWithoutUserInput[]
     connectOrCreate?: TournamentCreateOrConnectWithoutUserInput | TournamentCreateOrConnectWithoutUserInput[]
@@ -7062,6 +8794,20 @@ export namespace Prisma {
     update?: TournamentUpdateWithWhereUniqueWithoutUserInput | TournamentUpdateWithWhereUniqueWithoutUserInput[]
     updateMany?: TournamentUpdateManyWithWhereWithoutUserInput | TournamentUpdateManyWithWhereWithoutUserInput[]
     deleteMany?: TournamentScalarWhereInput | TournamentScalarWhereInput[]
+  }
+
+  export type ParticipantUncheckedUpdateManyWithoutUserNestedInput = {
+    create?: XOR<ParticipantCreateWithoutUserInput, ParticipantUncheckedCreateWithoutUserInput> | ParticipantCreateWithoutUserInput[] | ParticipantUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: ParticipantCreateOrConnectWithoutUserInput | ParticipantCreateOrConnectWithoutUserInput[]
+    upsert?: ParticipantUpsertWithWhereUniqueWithoutUserInput | ParticipantUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: ParticipantCreateManyUserInputEnvelope
+    set?: ParticipantWhereUniqueInput | ParticipantWhereUniqueInput[]
+    disconnect?: ParticipantWhereUniqueInput | ParticipantWhereUniqueInput[]
+    delete?: ParticipantWhereUniqueInput | ParticipantWhereUniqueInput[]
+    connect?: ParticipantWhereUniqueInput | ParticipantWhereUniqueInput[]
+    update?: ParticipantUpdateWithWhereUniqueWithoutUserInput | ParticipantUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: ParticipantUpdateManyWithWhereWithoutUserInput | ParticipantUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: ParticipantScalarWhereInput | ParticipantScalarWhereInput[]
   }
 
   export type UserCreateNestedOneWithoutTournamentsInput = {
@@ -7096,14 +8842,6 @@ export namespace Prisma {
     connectOrCreate?: MatchCreateOrConnectWithoutTournamentInput | MatchCreateOrConnectWithoutTournamentInput[]
     createMany?: MatchCreateManyTournamentInputEnvelope
     connect?: MatchWhereUniqueInput | MatchWhereUniqueInput[]
-  }
-
-  export type IntFieldUpdateOperationsInput = {
-    set?: number
-    increment?: number
-    decrement?: number
-    multiply?: number
-    divide?: number
   }
 
   export type UserUpdateOneRequiredWithoutTournamentsNestedInput = {
@@ -7176,6 +8914,12 @@ export namespace Prisma {
     connect?: TournamentWhereUniqueInput
   }
 
+  export type UserCreateNestedOneWithoutParticipantsInput = {
+    create?: XOR<UserCreateWithoutParticipantsInput, UserUncheckedCreateWithoutParticipantsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutParticipantsInput
+    connect?: UserWhereUniqueInput
+  }
+
   export type MatchCreateNestedManyWithoutPlayer1Input = {
     create?: XOR<MatchCreateWithoutPlayer1Input, MatchUncheckedCreateWithoutPlayer1Input> | MatchCreateWithoutPlayer1Input[] | MatchUncheckedCreateWithoutPlayer1Input[]
     connectOrCreate?: MatchCreateOrConnectWithoutPlayer1Input | MatchCreateOrConnectWithoutPlayer1Input[]
@@ -7214,6 +8958,16 @@ export namespace Prisma {
     upsert?: TournamentUpsertWithoutParticipantsInput
     connect?: TournamentWhereUniqueInput
     update?: XOR<XOR<TournamentUpdateToOneWithWhereWithoutParticipantsInput, TournamentUpdateWithoutParticipantsInput>, TournamentUncheckedUpdateWithoutParticipantsInput>
+  }
+
+  export type UserUpdateOneWithoutParticipantsNestedInput = {
+    create?: XOR<UserCreateWithoutParticipantsInput, UserUncheckedCreateWithoutParticipantsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutParticipantsInput
+    upsert?: UserUpsertWithoutParticipantsInput
+    disconnect?: UserWhereInput | boolean
+    delete?: UserWhereInput | boolean
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutParticipantsInput, UserUpdateWithoutParticipantsInput>, UserUncheckedUpdateWithoutParticipantsInput>
   }
 
   export type MatchUpdateManyWithoutPlayer1NestedInput = {
@@ -7290,7 +9044,29 @@ export namespace Prisma {
     connect?: ParticipantWhereUniqueInput
   }
 
+  export type GameCreateNestedManyWithoutMatchInput = {
+    create?: XOR<GameCreateWithoutMatchInput, GameUncheckedCreateWithoutMatchInput> | GameCreateWithoutMatchInput[] | GameUncheckedCreateWithoutMatchInput[]
+    connectOrCreate?: GameCreateOrConnectWithoutMatchInput | GameCreateOrConnectWithoutMatchInput[]
+    createMany?: GameCreateManyMatchInputEnvelope
+    connect?: GameWhereUniqueInput | GameWhereUniqueInput[]
+  }
+
+  export type GameUncheckedCreateNestedManyWithoutMatchInput = {
+    create?: XOR<GameCreateWithoutMatchInput, GameUncheckedCreateWithoutMatchInput> | GameCreateWithoutMatchInput[] | GameUncheckedCreateWithoutMatchInput[]
+    connectOrCreate?: GameCreateOrConnectWithoutMatchInput | GameCreateOrConnectWithoutMatchInput[]
+    createMany?: GameCreateManyMatchInputEnvelope
+    connect?: GameWhereUniqueInput | GameWhereUniqueInput[]
+  }
+
   export type NullableFloatFieldUpdateOperationsInput = {
+    set?: number | null
+    increment?: number
+    decrement?: number
+    multiply?: number
+    divide?: number
+  }
+
+  export type NullableIntFieldUpdateOperationsInput = {
     set?: number | null
     increment?: number
     decrement?: number
@@ -7326,6 +9102,48 @@ export namespace Prisma {
     update?: XOR<XOR<ParticipantUpdateToOneWithWhereWithoutMatchesAsP2Input, ParticipantUpdateWithoutMatchesAsP2Input>, ParticipantUncheckedUpdateWithoutMatchesAsP2Input>
   }
 
+  export type GameUpdateManyWithoutMatchNestedInput = {
+    create?: XOR<GameCreateWithoutMatchInput, GameUncheckedCreateWithoutMatchInput> | GameCreateWithoutMatchInput[] | GameUncheckedCreateWithoutMatchInput[]
+    connectOrCreate?: GameCreateOrConnectWithoutMatchInput | GameCreateOrConnectWithoutMatchInput[]
+    upsert?: GameUpsertWithWhereUniqueWithoutMatchInput | GameUpsertWithWhereUniqueWithoutMatchInput[]
+    createMany?: GameCreateManyMatchInputEnvelope
+    set?: GameWhereUniqueInput | GameWhereUniqueInput[]
+    disconnect?: GameWhereUniqueInput | GameWhereUniqueInput[]
+    delete?: GameWhereUniqueInput | GameWhereUniqueInput[]
+    connect?: GameWhereUniqueInput | GameWhereUniqueInput[]
+    update?: GameUpdateWithWhereUniqueWithoutMatchInput | GameUpdateWithWhereUniqueWithoutMatchInput[]
+    updateMany?: GameUpdateManyWithWhereWithoutMatchInput | GameUpdateManyWithWhereWithoutMatchInput[]
+    deleteMany?: GameScalarWhereInput | GameScalarWhereInput[]
+  }
+
+  export type GameUncheckedUpdateManyWithoutMatchNestedInput = {
+    create?: XOR<GameCreateWithoutMatchInput, GameUncheckedCreateWithoutMatchInput> | GameCreateWithoutMatchInput[] | GameUncheckedCreateWithoutMatchInput[]
+    connectOrCreate?: GameCreateOrConnectWithoutMatchInput | GameCreateOrConnectWithoutMatchInput[]
+    upsert?: GameUpsertWithWhereUniqueWithoutMatchInput | GameUpsertWithWhereUniqueWithoutMatchInput[]
+    createMany?: GameCreateManyMatchInputEnvelope
+    set?: GameWhereUniqueInput | GameWhereUniqueInput[]
+    disconnect?: GameWhereUniqueInput | GameWhereUniqueInput[]
+    delete?: GameWhereUniqueInput | GameWhereUniqueInput[]
+    connect?: GameWhereUniqueInput | GameWhereUniqueInput[]
+    update?: GameUpdateWithWhereUniqueWithoutMatchInput | GameUpdateWithWhereUniqueWithoutMatchInput[]
+    updateMany?: GameUpdateManyWithWhereWithoutMatchInput | GameUpdateManyWithWhereWithoutMatchInput[]
+    deleteMany?: GameScalarWhereInput | GameScalarWhereInput[]
+  }
+
+  export type MatchCreateNestedOneWithoutGamesInput = {
+    create?: XOR<MatchCreateWithoutGamesInput, MatchUncheckedCreateWithoutGamesInput>
+    connectOrCreate?: MatchCreateOrConnectWithoutGamesInput
+    connect?: MatchWhereUniqueInput
+  }
+
+  export type MatchUpdateOneRequiredWithoutGamesNestedInput = {
+    create?: XOR<MatchCreateWithoutGamesInput, MatchUncheckedCreateWithoutGamesInput>
+    connectOrCreate?: MatchCreateOrConnectWithoutGamesInput
+    upsert?: MatchUpsertWithoutGamesInput
+    connect?: MatchWhereUniqueInput
+    update?: XOR<XOR<MatchUpdateToOneWithWhereWithoutGamesInput, MatchUpdateWithoutGamesInput>, MatchUncheckedUpdateWithoutGamesInput>
+  }
+
   export type NestedStringFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
     in?: string[]
@@ -7352,6 +9170,17 @@ export namespace Prisma {
     startsWith?: string | StringFieldRefInput<$PrismaModel>
     endsWith?: string | StringFieldRefInput<$PrismaModel>
     not?: NestedStringNullableFilter<$PrismaModel> | string | null
+  }
+
+  export type NestedIntFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel>
+    in?: number[]
+    notIn?: number[]
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntFilter<$PrismaModel> | number
   }
 
   export type NestedDateTimeFilter<$PrismaModel = never> = {
@@ -7382,17 +9211,6 @@ export namespace Prisma {
     _max?: NestedStringFilter<$PrismaModel>
   }
 
-  export type NestedIntFilter<$PrismaModel = never> = {
-    equals?: number | IntFieldRefInput<$PrismaModel>
-    in?: number[]
-    notIn?: number[]
-    lt?: number | IntFieldRefInput<$PrismaModel>
-    lte?: number | IntFieldRefInput<$PrismaModel>
-    gt?: number | IntFieldRefInput<$PrismaModel>
-    gte?: number | IntFieldRefInput<$PrismaModel>
-    not?: NestedIntFilter<$PrismaModel> | number
-  }
-
   export type NestedStringNullableWithAggregatesFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel> | null
     in?: string[] | null
@@ -7421,20 +9239,6 @@ export namespace Prisma {
     not?: NestedIntNullableFilter<$PrismaModel> | number | null
   }
 
-  export type NestedDateTimeWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    in?: Date[] | string[]
-    notIn?: Date[] | string[]
-    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    not?: NestedDateTimeWithAggregatesFilter<$PrismaModel> | Date | string
-    _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedDateTimeFilter<$PrismaModel>
-    _max?: NestedDateTimeFilter<$PrismaModel>
-  }
-
   export type NestedIntWithAggregatesFilter<$PrismaModel = never> = {
     equals?: number | IntFieldRefInput<$PrismaModel>
     in?: number[]
@@ -7460,6 +9264,20 @@ export namespace Prisma {
     gt?: number | FloatFieldRefInput<$PrismaModel>
     gte?: number | FloatFieldRefInput<$PrismaModel>
     not?: NestedFloatFilter<$PrismaModel> | number
+  }
+
+  export type NestedDateTimeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    in?: Date[] | string[]
+    notIn?: Date[] | string[]
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeWithAggregatesFilter<$PrismaModel> | Date | string
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedDateTimeFilter<$PrismaModel>
+    _max?: NestedDateTimeFilter<$PrismaModel>
   }
 
   export type NestedBoolFilter<$PrismaModel = never> = {
@@ -7502,6 +9320,22 @@ export namespace Prisma {
     _max?: NestedFloatNullableFilter<$PrismaModel>
   }
 
+  export type NestedIntNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel> | null
+    in?: number[] | null
+    notIn?: number[] | null
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntNullableWithAggregatesFilter<$PrismaModel> | number | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _avg?: NestedFloatNullableFilter<$PrismaModel>
+    _sum?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedIntNullableFilter<$PrismaModel>
+    _max?: NestedIntNullableFilter<$PrismaModel>
+  }
+
   export type TournamentCreateWithoutUserInput = {
     id?: string
     name: string
@@ -7535,6 +9369,41 @@ export namespace Prisma {
     data: TournamentCreateManyUserInput | TournamentCreateManyUserInput[]
   }
 
+  export type ParticipantCreateWithoutUserInput = {
+    id?: string
+    firstName: string
+    lastName: string
+    rating?: number
+    losses?: number
+    isEliminated?: boolean
+    bracket?: string
+    tournament: TournamentCreateNestedOneWithoutParticipantsInput
+    matchesAsP1?: MatchCreateNestedManyWithoutPlayer1Input
+    matchesAsP2?: MatchCreateNestedManyWithoutPlayer2Input
+  }
+
+  export type ParticipantUncheckedCreateWithoutUserInput = {
+    id?: string
+    firstName: string
+    lastName: string
+    rating?: number
+    losses?: number
+    isEliminated?: boolean
+    bracket?: string
+    tournamentId: string
+    matchesAsP1?: MatchUncheckedCreateNestedManyWithoutPlayer1Input
+    matchesAsP2?: MatchUncheckedCreateNestedManyWithoutPlayer2Input
+  }
+
+  export type ParticipantCreateOrConnectWithoutUserInput = {
+    where: ParticipantWhereUniqueInput
+    create: XOR<ParticipantCreateWithoutUserInput, ParticipantUncheckedCreateWithoutUserInput>
+  }
+
+  export type ParticipantCreateManyUserInputEnvelope = {
+    data: ParticipantCreateManyUserInput | ParticipantCreateManyUserInput[]
+  }
+
   export type TournamentUpsertWithWhereUniqueWithoutUserInput = {
     where: TournamentWhereUniqueInput
     update: XOR<TournamentUpdateWithoutUserInput, TournamentUncheckedUpdateWithoutUserInput>
@@ -7565,12 +9434,46 @@ export namespace Prisma {
     userId?: StringFilter<"Tournament"> | string
   }
 
+  export type ParticipantUpsertWithWhereUniqueWithoutUserInput = {
+    where: ParticipantWhereUniqueInput
+    update: XOR<ParticipantUpdateWithoutUserInput, ParticipantUncheckedUpdateWithoutUserInput>
+    create: XOR<ParticipantCreateWithoutUserInput, ParticipantUncheckedCreateWithoutUserInput>
+  }
+
+  export type ParticipantUpdateWithWhereUniqueWithoutUserInput = {
+    where: ParticipantWhereUniqueInput
+    data: XOR<ParticipantUpdateWithoutUserInput, ParticipantUncheckedUpdateWithoutUserInput>
+  }
+
+  export type ParticipantUpdateManyWithWhereWithoutUserInput = {
+    where: ParticipantScalarWhereInput
+    data: XOR<ParticipantUpdateManyMutationInput, ParticipantUncheckedUpdateManyWithoutUserInput>
+  }
+
+  export type ParticipantScalarWhereInput = {
+    AND?: ParticipantScalarWhereInput | ParticipantScalarWhereInput[]
+    OR?: ParticipantScalarWhereInput[]
+    NOT?: ParticipantScalarWhereInput | ParticipantScalarWhereInput[]
+    id?: StringFilter<"Participant"> | string
+    firstName?: StringFilter<"Participant"> | string
+    lastName?: StringFilter<"Participant"> | string
+    rating?: IntFilter<"Participant"> | number
+    losses?: IntFilter<"Participant"> | number
+    isEliminated?: BoolFilter<"Participant"> | boolean
+    bracket?: StringFilter<"Participant"> | string
+    tournamentId?: StringFilter<"Participant"> | string
+    userId?: StringNullableFilter<"Participant"> | string | null
+  }
+
   export type UserCreateWithoutTournamentsInput = {
     id?: string
     name?: string | null
     email: string
     password: string
+    role?: string
+    rating?: number
     createdAt?: Date | string
+    participants?: ParticipantCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutTournamentsInput = {
@@ -7578,7 +9481,10 @@ export namespace Prisma {
     name?: string | null
     email: string
     password: string
+    role?: string
+    rating?: number
     createdAt?: Date | string
+    participants?: ParticipantUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutTournamentsInput = {
@@ -7594,6 +9500,7 @@ export namespace Prisma {
     losses?: number
     isEliminated?: boolean
     bracket?: string
+    user?: UserCreateNestedOneWithoutParticipantsInput
     matchesAsP1?: MatchCreateNestedManyWithoutPlayer1Input
     matchesAsP2?: MatchCreateNestedManyWithoutPlayer2Input
   }
@@ -7606,6 +9513,7 @@ export namespace Prisma {
     losses?: number
     isEliminated?: boolean
     bracket?: string
+    userId?: string | null
     matchesAsP1?: MatchUncheckedCreateNestedManyWithoutPlayer1Input
     matchesAsP2?: MatchUncheckedCreateNestedManyWithoutPlayer2Input
   }
@@ -7627,8 +9535,11 @@ export namespace Prisma {
     scoreP1?: number | null
     scoreP2?: number | null
     winnerId?: string | null
+    ratingChangeP1?: number | null
+    ratingChangeP2?: number | null
     player1?: ParticipantCreateNestedOneWithoutMatchesAsP1Input
     player2?: ParticipantCreateNestedOneWithoutMatchesAsP2Input
+    games?: GameCreateNestedManyWithoutMatchInput
   }
 
   export type MatchUncheckedCreateWithoutTournamentInput = {
@@ -7641,6 +9552,9 @@ export namespace Prisma {
     winnerId?: string | null
     player1Id?: string | null
     player2Id?: string | null
+    ratingChangeP1?: number | null
+    ratingChangeP2?: number | null
+    games?: GameUncheckedCreateNestedManyWithoutMatchInput
   }
 
   export type MatchCreateOrConnectWithoutTournamentInput = {
@@ -7668,7 +9582,10 @@ export namespace Prisma {
     name?: NullableStringFieldUpdateOperationsInput | string | null
     email?: StringFieldUpdateOperationsInput | string
     password?: StringFieldUpdateOperationsInput | string
+    role?: StringFieldUpdateOperationsInput | string
+    rating?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    participants?: ParticipantUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutTournamentsInput = {
@@ -7676,7 +9593,10 @@ export namespace Prisma {
     name?: NullableStringFieldUpdateOperationsInput | string | null
     email?: StringFieldUpdateOperationsInput | string
     password?: StringFieldUpdateOperationsInput | string
+    role?: StringFieldUpdateOperationsInput | string
+    rating?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    participants?: ParticipantUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type ParticipantUpsertWithWhereUniqueWithoutTournamentInput = {
@@ -7693,20 +9613,6 @@ export namespace Prisma {
   export type ParticipantUpdateManyWithWhereWithoutTournamentInput = {
     where: ParticipantScalarWhereInput
     data: XOR<ParticipantUpdateManyMutationInput, ParticipantUncheckedUpdateManyWithoutTournamentInput>
-  }
-
-  export type ParticipantScalarWhereInput = {
-    AND?: ParticipantScalarWhereInput | ParticipantScalarWhereInput[]
-    OR?: ParticipantScalarWhereInput[]
-    NOT?: ParticipantScalarWhereInput | ParticipantScalarWhereInput[]
-    id?: StringFilter<"Participant"> | string
-    firstName?: StringFilter<"Participant"> | string
-    lastName?: StringFilter<"Participant"> | string
-    rating?: IntFilter<"Participant"> | number
-    losses?: IntFilter<"Participant"> | number
-    isEliminated?: BoolFilter<"Participant"> | boolean
-    bracket?: StringFilter<"Participant"> | string
-    tournamentId?: StringFilter<"Participant"> | string
   }
 
   export type MatchUpsertWithWhereUniqueWithoutTournamentInput = {
@@ -7739,6 +9645,8 @@ export namespace Prisma {
     tournamentId?: StringFilter<"Match"> | string
     player1Id?: StringNullableFilter<"Match"> | string | null
     player2Id?: StringNullableFilter<"Match"> | string | null
+    ratingChangeP1?: IntNullableFilter<"Match"> | number | null
+    ratingChangeP2?: IntNullableFilter<"Match"> | number | null
   }
 
   export type TournamentCreateWithoutParticipantsInput = {
@@ -7770,6 +9678,33 @@ export namespace Prisma {
     create: XOR<TournamentCreateWithoutParticipantsInput, TournamentUncheckedCreateWithoutParticipantsInput>
   }
 
+  export type UserCreateWithoutParticipantsInput = {
+    id?: string
+    name?: string | null
+    email: string
+    password: string
+    role?: string
+    rating?: number
+    createdAt?: Date | string
+    tournaments?: TournamentCreateNestedManyWithoutUserInput
+  }
+
+  export type UserUncheckedCreateWithoutParticipantsInput = {
+    id?: string
+    name?: string | null
+    email: string
+    password: string
+    role?: string
+    rating?: number
+    createdAt?: Date | string
+    tournaments?: TournamentUncheckedCreateNestedManyWithoutUserInput
+  }
+
+  export type UserCreateOrConnectWithoutParticipantsInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutParticipantsInput, UserUncheckedCreateWithoutParticipantsInput>
+  }
+
   export type MatchCreateWithoutPlayer1Input = {
     id?: string
     round: number
@@ -7778,8 +9713,11 @@ export namespace Prisma {
     scoreP1?: number | null
     scoreP2?: number | null
     winnerId?: string | null
+    ratingChangeP1?: number | null
+    ratingChangeP2?: number | null
     tournament: TournamentCreateNestedOneWithoutMatchesInput
     player2?: ParticipantCreateNestedOneWithoutMatchesAsP2Input
+    games?: GameCreateNestedManyWithoutMatchInput
   }
 
   export type MatchUncheckedCreateWithoutPlayer1Input = {
@@ -7792,6 +9730,9 @@ export namespace Prisma {
     winnerId?: string | null
     tournamentId: string
     player2Id?: string | null
+    ratingChangeP1?: number | null
+    ratingChangeP2?: number | null
+    games?: GameUncheckedCreateNestedManyWithoutMatchInput
   }
 
   export type MatchCreateOrConnectWithoutPlayer1Input = {
@@ -7811,8 +9752,11 @@ export namespace Prisma {
     scoreP1?: number | null
     scoreP2?: number | null
     winnerId?: string | null
+    ratingChangeP1?: number | null
+    ratingChangeP2?: number | null
     tournament: TournamentCreateNestedOneWithoutMatchesInput
     player1?: ParticipantCreateNestedOneWithoutMatchesAsP1Input
+    games?: GameCreateNestedManyWithoutMatchInput
   }
 
   export type MatchUncheckedCreateWithoutPlayer2Input = {
@@ -7825,6 +9769,9 @@ export namespace Prisma {
     winnerId?: string | null
     tournamentId: string
     player1Id?: string | null
+    ratingChangeP1?: number | null
+    ratingChangeP2?: number | null
+    games?: GameUncheckedCreateNestedManyWithoutMatchInput
   }
 
   export type MatchCreateOrConnectWithoutPlayer2Input = {
@@ -7869,6 +9816,39 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     userId?: StringFieldUpdateOperationsInput | string
     matches?: MatchUncheckedUpdateManyWithoutTournamentNestedInput
+  }
+
+  export type UserUpsertWithoutParticipantsInput = {
+    update: XOR<UserUpdateWithoutParticipantsInput, UserUncheckedUpdateWithoutParticipantsInput>
+    create: XOR<UserCreateWithoutParticipantsInput, UserUncheckedCreateWithoutParticipantsInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutParticipantsInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutParticipantsInput, UserUncheckedUpdateWithoutParticipantsInput>
+  }
+
+  export type UserUpdateWithoutParticipantsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: StringFieldUpdateOperationsInput | string
+    password?: StringFieldUpdateOperationsInput | string
+    role?: StringFieldUpdateOperationsInput | string
+    rating?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    tournaments?: TournamentUpdateManyWithoutUserNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutParticipantsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: StringFieldUpdateOperationsInput | string
+    password?: StringFieldUpdateOperationsInput | string
+    role?: StringFieldUpdateOperationsInput | string
+    rating?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    tournaments?: TournamentUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type MatchUpsertWithWhereUniqueWithoutPlayer1Input = {
@@ -7941,6 +9921,7 @@ export namespace Prisma {
     isEliminated?: boolean
     bracket?: string
     tournament: TournamentCreateNestedOneWithoutParticipantsInput
+    user?: UserCreateNestedOneWithoutParticipantsInput
     matchesAsP2?: MatchCreateNestedManyWithoutPlayer2Input
   }
 
@@ -7953,6 +9934,7 @@ export namespace Prisma {
     isEliminated?: boolean
     bracket?: string
     tournamentId: string
+    userId?: string | null
     matchesAsP2?: MatchUncheckedCreateNestedManyWithoutPlayer2Input
   }
 
@@ -7970,6 +9952,7 @@ export namespace Prisma {
     isEliminated?: boolean
     bracket?: string
     tournament: TournamentCreateNestedOneWithoutParticipantsInput
+    user?: UserCreateNestedOneWithoutParticipantsInput
     matchesAsP1?: MatchCreateNestedManyWithoutPlayer1Input
   }
 
@@ -7982,12 +9965,34 @@ export namespace Prisma {
     isEliminated?: boolean
     bracket?: string
     tournamentId: string
+    userId?: string | null
     matchesAsP1?: MatchUncheckedCreateNestedManyWithoutPlayer1Input
   }
 
   export type ParticipantCreateOrConnectWithoutMatchesAsP2Input = {
     where: ParticipantWhereUniqueInput
     create: XOR<ParticipantCreateWithoutMatchesAsP2Input, ParticipantUncheckedCreateWithoutMatchesAsP2Input>
+  }
+
+  export type GameCreateWithoutMatchInput = {
+    id?: string
+    gameNumber: number
+    result: string
+  }
+
+  export type GameUncheckedCreateWithoutMatchInput = {
+    id?: string
+    gameNumber: number
+    result: string
+  }
+
+  export type GameCreateOrConnectWithoutMatchInput = {
+    where: GameWhereUniqueInput
+    create: XOR<GameCreateWithoutMatchInput, GameUncheckedCreateWithoutMatchInput>
+  }
+
+  export type GameCreateManyMatchInputEnvelope = {
+    data: GameCreateManyMatchInput | GameCreateManyMatchInput[]
   }
 
   export type TournamentUpsertWithoutMatchesInput = {
@@ -8045,6 +10050,7 @@ export namespace Prisma {
     isEliminated?: BoolFieldUpdateOperationsInput | boolean
     bracket?: StringFieldUpdateOperationsInput | string
     tournament?: TournamentUpdateOneRequiredWithoutParticipantsNestedInput
+    user?: UserUpdateOneWithoutParticipantsNestedInput
     matchesAsP2?: MatchUpdateManyWithoutPlayer2NestedInput
   }
 
@@ -8057,6 +10063,7 @@ export namespace Prisma {
     isEliminated?: BoolFieldUpdateOperationsInput | boolean
     bracket?: StringFieldUpdateOperationsInput | string
     tournamentId?: StringFieldUpdateOperationsInput | string
+    userId?: NullableStringFieldUpdateOperationsInput | string | null
     matchesAsP2?: MatchUncheckedUpdateManyWithoutPlayer2NestedInput
   }
 
@@ -8080,6 +10087,7 @@ export namespace Prisma {
     isEliminated?: BoolFieldUpdateOperationsInput | boolean
     bracket?: StringFieldUpdateOperationsInput | string
     tournament?: TournamentUpdateOneRequiredWithoutParticipantsNestedInput
+    user?: UserUpdateOneWithoutParticipantsNestedInput
     matchesAsP1?: MatchUpdateManyWithoutPlayer1NestedInput
   }
 
@@ -8092,7 +10100,110 @@ export namespace Prisma {
     isEliminated?: BoolFieldUpdateOperationsInput | boolean
     bracket?: StringFieldUpdateOperationsInput | string
     tournamentId?: StringFieldUpdateOperationsInput | string
+    userId?: NullableStringFieldUpdateOperationsInput | string | null
     matchesAsP1?: MatchUncheckedUpdateManyWithoutPlayer1NestedInput
+  }
+
+  export type GameUpsertWithWhereUniqueWithoutMatchInput = {
+    where: GameWhereUniqueInput
+    update: XOR<GameUpdateWithoutMatchInput, GameUncheckedUpdateWithoutMatchInput>
+    create: XOR<GameCreateWithoutMatchInput, GameUncheckedCreateWithoutMatchInput>
+  }
+
+  export type GameUpdateWithWhereUniqueWithoutMatchInput = {
+    where: GameWhereUniqueInput
+    data: XOR<GameUpdateWithoutMatchInput, GameUncheckedUpdateWithoutMatchInput>
+  }
+
+  export type GameUpdateManyWithWhereWithoutMatchInput = {
+    where: GameScalarWhereInput
+    data: XOR<GameUpdateManyMutationInput, GameUncheckedUpdateManyWithoutMatchInput>
+  }
+
+  export type GameScalarWhereInput = {
+    AND?: GameScalarWhereInput | GameScalarWhereInput[]
+    OR?: GameScalarWhereInput[]
+    NOT?: GameScalarWhereInput | GameScalarWhereInput[]
+    id?: StringFilter<"Game"> | string
+    matchId?: StringFilter<"Game"> | string
+    gameNumber?: IntFilter<"Game"> | number
+    result?: StringFilter<"Game"> | string
+  }
+
+  export type MatchCreateWithoutGamesInput = {
+    id?: string
+    round: number
+    bracket: string
+    status?: string
+    scoreP1?: number | null
+    scoreP2?: number | null
+    winnerId?: string | null
+    ratingChangeP1?: number | null
+    ratingChangeP2?: number | null
+    tournament: TournamentCreateNestedOneWithoutMatchesInput
+    player1?: ParticipantCreateNestedOneWithoutMatchesAsP1Input
+    player2?: ParticipantCreateNestedOneWithoutMatchesAsP2Input
+  }
+
+  export type MatchUncheckedCreateWithoutGamesInput = {
+    id?: string
+    round: number
+    bracket: string
+    status?: string
+    scoreP1?: number | null
+    scoreP2?: number | null
+    winnerId?: string | null
+    tournamentId: string
+    player1Id?: string | null
+    player2Id?: string | null
+    ratingChangeP1?: number | null
+    ratingChangeP2?: number | null
+  }
+
+  export type MatchCreateOrConnectWithoutGamesInput = {
+    where: MatchWhereUniqueInput
+    create: XOR<MatchCreateWithoutGamesInput, MatchUncheckedCreateWithoutGamesInput>
+  }
+
+  export type MatchUpsertWithoutGamesInput = {
+    update: XOR<MatchUpdateWithoutGamesInput, MatchUncheckedUpdateWithoutGamesInput>
+    create: XOR<MatchCreateWithoutGamesInput, MatchUncheckedCreateWithoutGamesInput>
+    where?: MatchWhereInput
+  }
+
+  export type MatchUpdateToOneWithWhereWithoutGamesInput = {
+    where?: MatchWhereInput
+    data: XOR<MatchUpdateWithoutGamesInput, MatchUncheckedUpdateWithoutGamesInput>
+  }
+
+  export type MatchUpdateWithoutGamesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    round?: IntFieldUpdateOperationsInput | number
+    bracket?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    scoreP1?: NullableFloatFieldUpdateOperationsInput | number | null
+    scoreP2?: NullableFloatFieldUpdateOperationsInput | number | null
+    winnerId?: NullableStringFieldUpdateOperationsInput | string | null
+    ratingChangeP1?: NullableIntFieldUpdateOperationsInput | number | null
+    ratingChangeP2?: NullableIntFieldUpdateOperationsInput | number | null
+    tournament?: TournamentUpdateOneRequiredWithoutMatchesNestedInput
+    player1?: ParticipantUpdateOneWithoutMatchesAsP1NestedInput
+    player2?: ParticipantUpdateOneWithoutMatchesAsP2NestedInput
+  }
+
+  export type MatchUncheckedUpdateWithoutGamesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    round?: IntFieldUpdateOperationsInput | number
+    bracket?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    scoreP1?: NullableFloatFieldUpdateOperationsInput | number | null
+    scoreP2?: NullableFloatFieldUpdateOperationsInput | number | null
+    winnerId?: NullableStringFieldUpdateOperationsInput | string | null
+    tournamentId?: StringFieldUpdateOperationsInput | string
+    player1Id?: NullableStringFieldUpdateOperationsInput | string | null
+    player2Id?: NullableStringFieldUpdateOperationsInput | string | null
+    ratingChangeP1?: NullableIntFieldUpdateOperationsInput | number | null
+    ratingChangeP2?: NullableIntFieldUpdateOperationsInput | number | null
   }
 
   export type TournamentCreateManyUserInput = {
@@ -8103,6 +10214,17 @@ export namespace Prisma {
     tiebreakType?: string
     bracketType?: string
     createdAt?: Date | string
+  }
+
+  export type ParticipantCreateManyUserInput = {
+    id?: string
+    firstName: string
+    lastName: string
+    rating?: number
+    losses?: number
+    isEliminated?: boolean
+    bracket?: string
+    tournamentId: string
   }
 
   export type TournamentUpdateWithoutUserInput = {
@@ -8139,6 +10261,43 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type ParticipantUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    firstName?: StringFieldUpdateOperationsInput | string
+    lastName?: StringFieldUpdateOperationsInput | string
+    rating?: IntFieldUpdateOperationsInput | number
+    losses?: IntFieldUpdateOperationsInput | number
+    isEliminated?: BoolFieldUpdateOperationsInput | boolean
+    bracket?: StringFieldUpdateOperationsInput | string
+    tournament?: TournamentUpdateOneRequiredWithoutParticipantsNestedInput
+    matchesAsP1?: MatchUpdateManyWithoutPlayer1NestedInput
+    matchesAsP2?: MatchUpdateManyWithoutPlayer2NestedInput
+  }
+
+  export type ParticipantUncheckedUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    firstName?: StringFieldUpdateOperationsInput | string
+    lastName?: StringFieldUpdateOperationsInput | string
+    rating?: IntFieldUpdateOperationsInput | number
+    losses?: IntFieldUpdateOperationsInput | number
+    isEliminated?: BoolFieldUpdateOperationsInput | boolean
+    bracket?: StringFieldUpdateOperationsInput | string
+    tournamentId?: StringFieldUpdateOperationsInput | string
+    matchesAsP1?: MatchUncheckedUpdateManyWithoutPlayer1NestedInput
+    matchesAsP2?: MatchUncheckedUpdateManyWithoutPlayer2NestedInput
+  }
+
+  export type ParticipantUncheckedUpdateManyWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    firstName?: StringFieldUpdateOperationsInput | string
+    lastName?: StringFieldUpdateOperationsInput | string
+    rating?: IntFieldUpdateOperationsInput | number
+    losses?: IntFieldUpdateOperationsInput | number
+    isEliminated?: BoolFieldUpdateOperationsInput | boolean
+    bracket?: StringFieldUpdateOperationsInput | string
+    tournamentId?: StringFieldUpdateOperationsInput | string
+  }
+
   export type ParticipantCreateManyTournamentInput = {
     id?: string
     firstName: string
@@ -8147,6 +10306,7 @@ export namespace Prisma {
     losses?: number
     isEliminated?: boolean
     bracket?: string
+    userId?: string | null
   }
 
   export type MatchCreateManyTournamentInput = {
@@ -8159,6 +10319,8 @@ export namespace Prisma {
     winnerId?: string | null
     player1Id?: string | null
     player2Id?: string | null
+    ratingChangeP1?: number | null
+    ratingChangeP2?: number | null
   }
 
   export type ParticipantUpdateWithoutTournamentInput = {
@@ -8169,6 +10331,7 @@ export namespace Prisma {
     losses?: IntFieldUpdateOperationsInput | number
     isEliminated?: BoolFieldUpdateOperationsInput | boolean
     bracket?: StringFieldUpdateOperationsInput | string
+    user?: UserUpdateOneWithoutParticipantsNestedInput
     matchesAsP1?: MatchUpdateManyWithoutPlayer1NestedInput
     matchesAsP2?: MatchUpdateManyWithoutPlayer2NestedInput
   }
@@ -8181,6 +10344,7 @@ export namespace Prisma {
     losses?: IntFieldUpdateOperationsInput | number
     isEliminated?: BoolFieldUpdateOperationsInput | boolean
     bracket?: StringFieldUpdateOperationsInput | string
+    userId?: NullableStringFieldUpdateOperationsInput | string | null
     matchesAsP1?: MatchUncheckedUpdateManyWithoutPlayer1NestedInput
     matchesAsP2?: MatchUncheckedUpdateManyWithoutPlayer2NestedInput
   }
@@ -8193,6 +10357,7 @@ export namespace Prisma {
     losses?: IntFieldUpdateOperationsInput | number
     isEliminated?: BoolFieldUpdateOperationsInput | boolean
     bracket?: StringFieldUpdateOperationsInput | string
+    userId?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type MatchUpdateWithoutTournamentInput = {
@@ -8203,8 +10368,11 @@ export namespace Prisma {
     scoreP1?: NullableFloatFieldUpdateOperationsInput | number | null
     scoreP2?: NullableFloatFieldUpdateOperationsInput | number | null
     winnerId?: NullableStringFieldUpdateOperationsInput | string | null
+    ratingChangeP1?: NullableIntFieldUpdateOperationsInput | number | null
+    ratingChangeP2?: NullableIntFieldUpdateOperationsInput | number | null
     player1?: ParticipantUpdateOneWithoutMatchesAsP1NestedInput
     player2?: ParticipantUpdateOneWithoutMatchesAsP2NestedInput
+    games?: GameUpdateManyWithoutMatchNestedInput
   }
 
   export type MatchUncheckedUpdateWithoutTournamentInput = {
@@ -8217,6 +10385,9 @@ export namespace Prisma {
     winnerId?: NullableStringFieldUpdateOperationsInput | string | null
     player1Id?: NullableStringFieldUpdateOperationsInput | string | null
     player2Id?: NullableStringFieldUpdateOperationsInput | string | null
+    ratingChangeP1?: NullableIntFieldUpdateOperationsInput | number | null
+    ratingChangeP2?: NullableIntFieldUpdateOperationsInput | number | null
+    games?: GameUncheckedUpdateManyWithoutMatchNestedInput
   }
 
   export type MatchUncheckedUpdateManyWithoutTournamentInput = {
@@ -8229,6 +10400,8 @@ export namespace Prisma {
     winnerId?: NullableStringFieldUpdateOperationsInput | string | null
     player1Id?: NullableStringFieldUpdateOperationsInput | string | null
     player2Id?: NullableStringFieldUpdateOperationsInput | string | null
+    ratingChangeP1?: NullableIntFieldUpdateOperationsInput | number | null
+    ratingChangeP2?: NullableIntFieldUpdateOperationsInput | number | null
   }
 
   export type MatchCreateManyPlayer1Input = {
@@ -8241,6 +10414,8 @@ export namespace Prisma {
     winnerId?: string | null
     tournamentId: string
     player2Id?: string | null
+    ratingChangeP1?: number | null
+    ratingChangeP2?: number | null
   }
 
   export type MatchCreateManyPlayer2Input = {
@@ -8253,6 +10428,8 @@ export namespace Prisma {
     winnerId?: string | null
     tournamentId: string
     player1Id?: string | null
+    ratingChangeP1?: number | null
+    ratingChangeP2?: number | null
   }
 
   export type MatchUpdateWithoutPlayer1Input = {
@@ -8263,8 +10440,11 @@ export namespace Prisma {
     scoreP1?: NullableFloatFieldUpdateOperationsInput | number | null
     scoreP2?: NullableFloatFieldUpdateOperationsInput | number | null
     winnerId?: NullableStringFieldUpdateOperationsInput | string | null
+    ratingChangeP1?: NullableIntFieldUpdateOperationsInput | number | null
+    ratingChangeP2?: NullableIntFieldUpdateOperationsInput | number | null
     tournament?: TournamentUpdateOneRequiredWithoutMatchesNestedInput
     player2?: ParticipantUpdateOneWithoutMatchesAsP2NestedInput
+    games?: GameUpdateManyWithoutMatchNestedInput
   }
 
   export type MatchUncheckedUpdateWithoutPlayer1Input = {
@@ -8277,6 +10457,9 @@ export namespace Prisma {
     winnerId?: NullableStringFieldUpdateOperationsInput | string | null
     tournamentId?: StringFieldUpdateOperationsInput | string
     player2Id?: NullableStringFieldUpdateOperationsInput | string | null
+    ratingChangeP1?: NullableIntFieldUpdateOperationsInput | number | null
+    ratingChangeP2?: NullableIntFieldUpdateOperationsInput | number | null
+    games?: GameUncheckedUpdateManyWithoutMatchNestedInput
   }
 
   export type MatchUncheckedUpdateManyWithoutPlayer1Input = {
@@ -8289,6 +10472,8 @@ export namespace Prisma {
     winnerId?: NullableStringFieldUpdateOperationsInput | string | null
     tournamentId?: StringFieldUpdateOperationsInput | string
     player2Id?: NullableStringFieldUpdateOperationsInput | string | null
+    ratingChangeP1?: NullableIntFieldUpdateOperationsInput | number | null
+    ratingChangeP2?: NullableIntFieldUpdateOperationsInput | number | null
   }
 
   export type MatchUpdateWithoutPlayer2Input = {
@@ -8299,8 +10484,11 @@ export namespace Prisma {
     scoreP1?: NullableFloatFieldUpdateOperationsInput | number | null
     scoreP2?: NullableFloatFieldUpdateOperationsInput | number | null
     winnerId?: NullableStringFieldUpdateOperationsInput | string | null
+    ratingChangeP1?: NullableIntFieldUpdateOperationsInput | number | null
+    ratingChangeP2?: NullableIntFieldUpdateOperationsInput | number | null
     tournament?: TournamentUpdateOneRequiredWithoutMatchesNestedInput
     player1?: ParticipantUpdateOneWithoutMatchesAsP1NestedInput
+    games?: GameUpdateManyWithoutMatchNestedInput
   }
 
   export type MatchUncheckedUpdateWithoutPlayer2Input = {
@@ -8313,6 +10501,9 @@ export namespace Prisma {
     winnerId?: NullableStringFieldUpdateOperationsInput | string | null
     tournamentId?: StringFieldUpdateOperationsInput | string
     player1Id?: NullableStringFieldUpdateOperationsInput | string | null
+    ratingChangeP1?: NullableIntFieldUpdateOperationsInput | number | null
+    ratingChangeP2?: NullableIntFieldUpdateOperationsInput | number | null
+    games?: GameUncheckedUpdateManyWithoutMatchNestedInput
   }
 
   export type MatchUncheckedUpdateManyWithoutPlayer2Input = {
@@ -8325,6 +10516,32 @@ export namespace Prisma {
     winnerId?: NullableStringFieldUpdateOperationsInput | string | null
     tournamentId?: StringFieldUpdateOperationsInput | string
     player1Id?: NullableStringFieldUpdateOperationsInput | string | null
+    ratingChangeP1?: NullableIntFieldUpdateOperationsInput | number | null
+    ratingChangeP2?: NullableIntFieldUpdateOperationsInput | number | null
+  }
+
+  export type GameCreateManyMatchInput = {
+    id?: string
+    gameNumber: number
+    result: string
+  }
+
+  export type GameUpdateWithoutMatchInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    gameNumber?: IntFieldUpdateOperationsInput | number
+    result?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type GameUncheckedUpdateWithoutMatchInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    gameNumber?: IntFieldUpdateOperationsInput | number
+    result?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type GameUncheckedUpdateManyWithoutMatchInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    gameNumber?: IntFieldUpdateOperationsInput | number
+    result?: StringFieldUpdateOperationsInput | string
   }
 
 

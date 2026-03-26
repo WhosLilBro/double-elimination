@@ -10,30 +10,43 @@ const TournamentPage: NextPage = () => {
   const router = useRouter();
   const { id } = router.query;
 
-  const [firstName, setFirstName] = useState("");
-  const [lastName, setLastName] = useState("");
-  const [rating, setRating] = useState(1000);
+  const [search, setSearch] = useState("");
+  const [selectedUserId, setSelectedUserId] = useState("");
+  const [selectedUserName, setSelectedUserName] = useState("");
+  const [showDropdown, setShowDropdown] = useState(false);
 
   const { data: tournament, refetch } = api.tournament.getById.useQuery(
     { id: id as string },
     { enabled: !!id && !!session, refetchInterval: 2000 }
   );
 
+  const { data: availableUsers, refetch: refetchUsers } = api.participant.getAvailableUsers.useQuery(
+    { tournamentId: id as string },
+    { enabled: !!id && !!session && tournament?.status === "DRAFT" }
+  );
+
   const addParticipant = api.participant.add.useMutation({
     onSuccess: () => {
-      setFirstName("");
-      setLastName("");
-      setRating(1000);
+      setSearch("");
+      setSelectedUserId("");
+      setSelectedUserName("");
+      setShowDropdown(false);
       void refetch();
+      void refetchUsers();
     },
+    onError: (e) => alert(e.message),
   });
 
   const removeParticipant = api.participant.remove.useMutation({
-    onSuccess: () => void refetch(),
+    onSuccess: () => {
+      void refetch();
+      void refetchUsers();
+    },
   });
 
   const startTournament = api.tournament.start.useMutation({
     onSuccess: () => void refetch(),
+    onError: (e) => alert(e.message),
   });
 
   if (status === "loading") return null;
@@ -44,7 +57,13 @@ const TournamentPage: NextPage = () => {
     </div>
   );
 
-  const canStart = tournament.participants.length >= 4 && tournament.status === "DRAFT";
+  const isAdmin = session.user.role === "ADMIN";
+  const canStart = tournament.participants.length >= 4 && tournament.status === "DRAFT" && isAdmin;
+
+  const filteredUsers = availableUsers?.filter((u) =>
+    u.name?.toLowerCase().includes(search.toLowerCase()) ||
+    u.email.toLowerCase().includes(search.toLowerCase())
+  ) ?? [];
 
   return (
     <div className="min-h-screen bg-gray-900 text-white">
@@ -56,7 +75,7 @@ const TournamentPage: NextPage = () => {
             <p className="text-sm text-gray-400">
               {tournament.bracketType === "FIXED" ? "Жёсткая сетка" :
                tournament.bracketType === "RESEED" ? "Перепосев" : "Жеребьёвка каждый тур"} ·{" "}
-              {tournament.gamesPerMatch === 1 ? "1 партия" : `До ${tournament.gamesPerMatch} побед`} ·{" "}
+              {tournament.gamesPerMatch === 1 ? "1 партия" : `До ${Math.ceil(tournament.gamesPerMatch / 2)} побед`} ·{" "}
               Тайбрейк: {tournament.tiebreakType === "NONE" ? "нет" :
                          tournament.tiebreakType === "EXTRA_GAME" ? "доп. партия" : "по очкам"}
             </p>
@@ -65,47 +84,77 @@ const TournamentPage: NextPage = () => {
       </header>
 
       <main className="mx-auto max-w-4xl px-6 py-8 space-y-8">
-        {tournament.status === "DRAFT" && (
+        {/* Добавление участников */}
+        {tournament.status === "DRAFT" && isAdmin && (
           <section className="rounded-lg border border-gray-700 bg-gray-800 p-6">
             <h2 className="mb-4 text-lg font-semibold">Добавить участника</h2>
-            <div className="flex gap-3">
-              <input
-                type="text"
-                placeholder="Имя"
-                value={firstName}
-                onChange={(e) => setFirstName(e.target.value)}
-                className="flex-1 rounded bg-gray-700 px-3 py-2 text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
-              />
-              <input
-                type="text"
-                placeholder="Фамилия"
-                value={lastName}
-                onChange={(e) => setLastName(e.target.value)}
-                className="flex-1 rounded bg-gray-700 px-3 py-2 text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
-              />
-              <input
-                type="number"
-                placeholder="Рейтинг"
-                value={rating}
-                onChange={(e) => setRating(Number(e.target.value))}
-                className="w-28 rounded bg-gray-700 px-3 py-2 text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
-              />
-              <button
-                onClick={() => addParticipant.mutate({
-                  tournamentId: tournament.id,
-                  firstName,
-                  lastName,
-                  rating,
-                })}
-                disabled={!firstName || !lastName || addParticipant.isPending}
-                className="rounded bg-blue-600 px-4 py-2 font-semibold hover:bg-blue-700 disabled:opacity-50"
-              >
-                {addParticipant.isPending ? "..." : "Добавить"}
-              </button>
-            </div>
+            {availableUsers?.length === 0 ? (
+              <p className="text-gray-400 text-sm">Все зарегистрированные пользователи уже добавлены.</p>
+            ) : (
+              <div className="space-y-3">
+                <div className="relative">
+                  <input
+                    type="text"
+                    placeholder="Поиск по имени или email..."
+                    value={search}
+                    onChange={(e) => {
+                      setSearch(e.target.value);
+                      setSelectedUserId("");
+                      setSelectedUserName("");
+                      setShowDropdown(true);
+                    }}
+                    onFocus={() => setShowDropdown(true)}
+                    className="w-full rounded bg-gray-700 px-3 py-2 text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  />
+                  {showDropdown && search && filteredUsers.length > 0 && (
+                    <div className="absolute z-10 mt-1 w-full rounded border border-gray-600 bg-gray-700 shadow-lg">
+                      {filteredUsers.map((user) => (
+                        <button
+                          key={user.id}
+                          onClick={() => {
+                            setSelectedUserId(user.id);
+                            setSelectedUserName(user.name ?? user.email);
+                            setSearch(user.name ?? user.email);
+                            setShowDropdown(false);
+                          }}
+                          className="flex w-full items-center justify-between px-4 py-2 text-left hover:bg-gray-600"
+                        >
+                          <span>{user.name}</span>
+                          <span className="text-xs text-gray-400">
+                            {user.email} · Рейтинг: {user.rating}
+                          </span>
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                  {showDropdown && search && filteredUsers.length === 0 && (
+                    <div className="absolute z-10 mt-1 w-full rounded border border-gray-600 bg-gray-700 px-4 py-2 text-sm text-gray-400">
+                      Пользователи не найдены
+                    </div>
+                  )}
+                </div>
+
+                {selectedUserName && (
+                  <div className="flex items-center justify-between rounded bg-blue-900/30 border border-blue-700 px-4 py-2">
+                    <span className="text-sm text-blue-300">Выбран: <strong>{selectedUserName}</strong></span>
+                    <button
+                      onClick={() => addParticipant.mutate({
+                        tournamentId: tournament.id,
+                        userId: selectedUserId,
+                      })}
+                      disabled={addParticipant.isPending}
+                      className="rounded bg-blue-600 px-4 py-1 text-sm font-semibold hover:bg-blue-700 disabled:opacity-50"
+                    >
+                      {addParticipant.isPending ? "..." : "Добавить"}
+                    </button>
+                  </div>
+                )}
+              </div>
+            )}
           </section>
         )}
 
+        {/* Список участников */}
         <section className="rounded-lg border border-gray-700 bg-gray-800 p-6">
           <div className="mb-4 flex items-center justify-between">
             <h2 className="text-lg font-semibold">
@@ -123,7 +172,9 @@ const TournamentPage: NextPage = () => {
           </div>
 
           {tournament.participants.length === 0 ? (
-            <p className="text-gray-400">Участников пока нет. Добавьте минимум 4.</p>
+            <p className="text-gray-400">
+              {isAdmin ? "Участников пока нет. Добавьте минимум 4." : "Участников пока нет."}
+            </p>
           ) : (
             <table className="w-full text-sm">
               <thead>
@@ -133,7 +184,7 @@ const TournamentPage: NextPage = () => {
                   <th className="pb-2">Фамилия</th>
                   <th className="pb-2">Рейтинг</th>
                   <th className="pb-2">Сетка</th>
-                  <th className="pb-2"></th>
+                  {isAdmin && <th className="pb-2"></th>}
                 </tr>
               </thead>
               <tbody>
@@ -152,17 +203,19 @@ const TournamentPage: NextPage = () => {
                          p.bracket === "WINNER" ? "Верхняя" : "Нижняя"}
                       </span>
                     </td>
-                    <td className="py-2">
-                      {tournament.status === "DRAFT" && (
-                        <button
-                          onClick={() => removeParticipant.mutate({ id: p.id })}
-                          disabled={removeParticipant.isPending}
-                          className="text-red-400 hover:text-red-300 disabled:opacity-50"
-                        >
-                          Удалить
-                        </button>
-                      )}
-                    </td>
+                    {isAdmin && (
+                      <td className="py-2">
+                        {tournament.status === "DRAFT" && (
+                          <button
+                            onClick={() => removeParticipant.mutate({ id: p.id })}
+                            disabled={removeParticipant.isPending}
+                            className="text-red-400 hover:text-red-300 disabled:opacity-50"
+                          >
+                            Удалить
+                          </button>
+                        )}
+                      </td>
+                    )}
                   </tr>
                 ))}
               </tbody>

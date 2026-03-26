@@ -11,8 +11,9 @@ export default function Register() {
   const [error, setError] = useState("");
 
   const register = api.auth.register.useMutation({
-    onSuccess: async () => {
-      await router.push("/auth/signin");
+    onSuccess: () => {
+      // Жёсткий редирект вместо router.push
+      window.location.href = "/auth/signin";
     },
     onError: (err) => {
       setError(err.message);
@@ -40,6 +41,8 @@ export default function Register() {
               value={name}
               onChange={(e) => setName(e.target.value)}
               className="w-full rounded bg-gray-700 px-3 py-2 text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+              placeholder="Иван"
+              autoComplete="name"
               required
             />
           </div>
@@ -51,6 +54,8 @@ export default function Register() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               className="w-full rounded bg-gray-700 px-3 py-2 text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+              placeholder="your@email.com"
+              autoComplete="email"
               required
             />
           </div>
@@ -62,6 +67,8 @@ export default function Register() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               className="w-full rounded bg-gray-700 px-3 py-2 text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+              placeholder="••••••"
+              autoComplete="new-password"
               required
               minLength={6}
             />

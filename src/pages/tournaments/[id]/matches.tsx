@@ -2,16 +2,12 @@ import { type NextPage } from "next";
 import { useSession } from "next-auth/react";
 import { useRouter } from "next/router";
 import Link from "next/link";
-import { useState } from "react";
 import { api } from "~/utils/api";
 
 const MatchesPage: NextPage = () => {
   const { data: session, status } = useSession();
   const router = useRouter();
   const { id } = router.query;
-
-  const [scores, setScores] = useState<Record<string, { p1: number; p2: number }>>({});
-  const [savingId, setSavingId] = useState<string | null>(null);
 
   const { data: tournament, refetch: refetchTournament } = api.tournament.getById.useQuery(
     { id: id as string },
@@ -31,27 +27,24 @@ const MatchesPage: NextPage = () => {
     onError: (e) => alert(e.message),
   });
 
-  const submitResult = api.match.submitResult.useMutation({
+  const addGame = api.match.addGame.useMutation({
     onSuccess: () => {
       void refetchMatches();
       void refetchTournament();
-      setSavingId(null);
     },
-    onError: (e) => {
-      alert(e.message);
-      setSavingId(null);
+    onError: (e) => alert(e.message),
+  });
+
+  const removeLastGame = api.match.removeLastGame.useMutation({
+    onSuccess: () => {
+      void refetchMatches();
+      void refetchTournament();
     },
+    onError: (e) => alert(e.message),
   });
 
   if (status === "loading") return null;
   if (!session) { void router.push("/auth/signin"); return null; }
-
-  const baseMax = Math.ceil((tournament?.gamesPerMatch ?? 1) / 2);
-  const tiebreakType = tournament?.tiebreakType ?? "NONE";
-
-  // При доп. партии убираем лимит
-  const maxScore = tiebreakType === "EXTRA_GAME" || tiebreakType === "POINTS" ? 999 : baseMax;
-  const step = tiebreakType === "POINTS" ? 0.5 : 1;
 
   const rounds = matches
     ? [...new Set(matches.map((m) => m.round))].sort((a, b) => a - b)
@@ -63,11 +56,12 @@ const MatchesPage: NextPage = () => {
   ) ?? [];
 
   const canDraw = tournament?.status === "ACTIVE" && pendingInCurrentRound.length === 0;
+  const isAdmin = session.user.role === "ADMIN";
 
-  const handleSave = (matchId: string, p1: number, p2: number) => {
-    if (savingId) return;
-    setSavingId(matchId);
-    submitResult.mutate({ matchId, scoreP1: p1, scoreP2: p2 });
+  const getGameLabel = (result: string, p1Name: string, p2Name: string) => {
+    if (result === "P1") return `${p1Name} победил`;
+    if (result === "P2") return `${p2Name} победил`;
+    return "Ничья";
   };
 
   return (
@@ -75,12 +69,15 @@ const MatchesPage: NextPage = () => {
       <header className="border-b border-gray-700 bg-gray-800 px-6 py-4">
         <div className="mx-auto flex max-w-4xl items-center justify-between">
           <div className="flex items-center gap-4">
-            <Link href={`/tournaments/${id as string}`} className="text-gray-400 hover:text-white">
+            <Link
+              href={`/tournaments/${id as string}`}
+              className="text-gray-400 hover:text-white"
+            >
               ← Назад
             </Link>
             <h1 className="text-xl font-bold">{tournament?.name} — Матчи</h1>
           </div>
-          {canDraw && (
+          {canDraw && isAdmin && (
             <button
               onClick={() => drawRound.mutate({ tournamentId: id as string })}
               disabled={drawRound.isPending}
@@ -105,122 +102,161 @@ const MatchesPage: NextPage = () => {
           </div>
         )}
 
-        {tiebreakType !== "NONE" && rounds.length > 0 && tournament?.status === "ACTIVE" && (
-          <div className="rounded-lg border border-yellow-700 bg-yellow-900/20 px-4 py-3 text-sm text-yellow-300">
-            {tiebreakType === "EXTRA_GAME" && (
-              <>⚡ Тайбрейк: при ничье сыграйте дополнительные партии до победителя</>
-            )}
-            {tiebreakType === "POINTS" && (
-              <>⚡ Тайбрейк: при ничье по партиям введите дробный счёт (например 1.5 : 0.5)</>
-            )}
-          </div>
-        )}
-
         {rounds.length === 0 && (
           <div className="rounded-lg border border-gray-700 bg-gray-800 p-8 text-center">
             <p className="mb-4 text-gray-400">Матчи ещё не сгенерированы.</p>
-            <button
-              onClick={() => drawRound.mutate({ tournamentId: id as string })}
-              disabled={drawRound.isPending}
-              className="rounded bg-green-600 px-4 py-2 font-semibold hover:bg-green-700"
-            >
-              Провести первую жеребьёвку
-            </button>
+            {isAdmin && (
+              <button
+                onClick={() => drawRound.mutate({ tournamentId: id as string })}
+                disabled={drawRound.isPending}
+                className="rounded bg-green-600 px-4 py-2 font-semibold hover:bg-green-700"
+              >
+                Провести первую жеребьёвку
+              </button>
+            )}
           </div>
         )}
 
         {rounds.map((round) => (
           <section key={round} className="rounded-lg border border-gray-700 bg-gray-800 p-6">
-            <h2 className="mb-4 text-lg font-semibold">
-              Тур {round}
-              {tiebreakType === "NONE" && baseMax > 1 && (
-                <span className="ml-2 text-sm font-normal text-gray-400">
-                  (до {baseMax} побед — счёт: {Array.from({ length: baseMax }, (_, i) => `${baseMax}:${i}`).join(", ")})
-                </span>
-              )}
-            </h2>
-            <div className="space-y-3">
+            <h2 className="mb-4 text-lg font-semibold">Тур {round}</h2>
+            <div className="space-y-4">
               {matches
                 ?.filter((m) => m.round === round)
                 .map((match) => {
-                  const s = scores[match.id] ?? { p1: 0, p2: 0 };
-                  const isSaving = savingId === match.id;
+                  const p1Name = `${match.player1?.firstName} ${match.player1?.lastName}`;
+                  const p2Name = `${match.player2?.firstName} ${match.player2?.lastName}`;
+                  const gamesPlayed = match.games?.length ?? 0;
+                  const maxGames = tournament?.gamesPerMatch ?? 1;
+                  const tiebreak = tournament?.tiebreakType ?? "NONE";
+                  const scoreP1 = match.scoreP1 ?? 0;
+                  const scoreP2 = match.scoreP2 ?? 0;
+                  const maxWins = Math.ceil(maxGames / 2);
+                  const canAddGame = match.status === "PENDING" && isAdmin;
+                  const maxTotal = tiebreak === "EXTRA_GAME" ? maxGames + 1 : maxGames;
+                  const isExtraGame = tiebreak === "EXTRA_GAME" && gamesPlayed >= maxGames && scoreP1 === scoreP2;
+
                   return (
-                    <div
-                      key={match.id}
-                      className="flex items-center gap-4 rounded border border-gray-600 bg-gray-700 px-4 py-3"
-                    >
-                      <span className="w-24 text-xs text-gray-400">
-                        {match.bracket === "WINNER" ? "Верхняя" :
-                         match.bracket === "LOSER" ? "Нижняя" : "Гранд-финал"}
-                      </span>
-
-                      <div className="flex flex-1 items-center gap-2">
-                        <span className={`flex-1 font-medium ${match.winnerId === match.player1Id ? "text-green-400" : ""}`}>
-                          {match.player1?.firstName} {match.player1?.lastName}
+                    <div key={match.id} className="rounded border border-gray-600 bg-gray-700 p-4">
+                      {/* Заголовок */}
+                      <div className="mb-3 flex items-center justify-between">
+                        <span className="text-xs text-gray-400">
+                          {match.bracket === "WINNER" ? "Верхняя сетка" :
+                           match.bracket === "LOSER" ? "Нижняя сетка" : "Гранд-финал"}
                         </span>
-
-                        {match.status === "FINISHED" ? (
-                          <span className="text-xl font-bold text-gray-300">
-                            {match.scoreP1} : {match.scoreP2}
-                          </span>
-                        ) : (
-                          <div className="flex items-center gap-2">
-                            <input
-                              type="number"
-                              min={0}
-                              max={maxScore === 999 ? undefined : maxScore}
-                              step={step}
-                              value={s.p1}
-                              onChange={(e) => setScores((prev) => ({
-                                ...prev,
-                                [match.id]: {
-                                  ...s,
-                                  p1: Math.max(0, Number(e.target.value)),
-                                },
-                              }))}
-                              className="w-14 rounded bg-gray-600 px-2 py-1 text-center text-white"
-                            />
-                            <span className="text-gray-400">:</span>
-                            <input
-                              type="number"
-                              min={0}
-                              max={maxScore === 999 ? undefined : maxScore}
-                              step={step}
-                              value={s.p2}
-                              onChange={(e) => setScores((prev) => ({
-                                ...prev,
-                                [match.id]: {
-                                  ...s,
-                                  p2: Math.max(0, Number(e.target.value)),
-                                },
-                              }))}
-                              className="w-14 rounded bg-gray-600 px-2 py-1 text-center text-white"
-                            />
-                          </div>
+                        {match.status === "FINISHED" && (
+                          <span className="text-xs text-green-400">✓ Завершён</span>
                         )}
+                      </div>
 
-                        <span className={`flex-1 text-right font-medium ${match.winnerId === match.player2Id ? "text-green-400" : ""}`}>
-                          {match.player2?.firstName} {match.player2?.lastName}
+                      {/* Счёт */}
+                      <div className="mb-3 flex items-center justify-between">
+                        <span className={`text-lg font-bold ${match.winnerId === match.player1Id ? "text-green-400" : ""}`}>
+                          {p1Name}
+                        </span>
+                        <div className="text-center">
+                          <div className="text-2xl font-bold">
+                            <span className={scoreP1 > scoreP2 ? "text-green-400" : scoreP1 < scoreP2 ? "text-red-400" : "text-yellow-400"}>
+                              {scoreP1}
+                            </span>
+                            <span className="mx-2 text-gray-400">:</span>
+                            <span className={scoreP2 > scoreP1 ? "text-green-400" : scoreP2 < scoreP1 ? "text-red-400" : "text-yellow-400"}>
+                              {scoreP2}
+                            </span>
+                          </div>
+                          <div className="text-xs text-gray-400">
+                            Партий: {gamesPlayed}/{maxTotal}
+                          </div>
+                        </div>
+                        <span className={`text-lg font-bold text-right ${match.winnerId === match.player2Id ? "text-green-400" : ""}`}>
+                          {p2Name}
                         </span>
                       </div>
 
-                      {match.status === "PENDING" && (
-                        <button
-                          onClick={() => handleSave(match.id, s.p1, s.p2)}
-                          disabled={
-                            (s.p1 === s.p2 && tiebreakType === "NONE") ||
-                            isSaving ||
-                            !!savingId
-                          }
-                          className="rounded bg-blue-600 px-3 py-1 text-sm hover:bg-blue-700 disabled:opacity-50"
-                        >
-                          {isSaving ? "..." : "Сохранить"}
-                        </button>
+                      {/* История партий */}
+                      {match.games && match.games.length > 0 && (
+                        <div className="mb-3 space-y-1">
+                          {match.games.map((game, idx) => (
+                            <div
+                              key={game.id}
+                              className={`flex items-center justify-between rounded px-3 py-1 text-sm ${
+                                idx >= maxGames ? "bg-orange-900/30 border border-orange-700" : "bg-gray-600"
+                              }`}
+                            >
+                              <span className="text-gray-400">
+                                {idx >= maxGames ? "Доп. партия" : `Партия ${game.gameNumber}`}
+                              </span>
+                              <span className={
+                                game.result === "P1" ? "text-blue-400" :
+                                game.result === "P2" ? "text-orange-400" :
+                                "text-yellow-400"
+                              }>
+                                {getGameLabel(game.result, p1Name, p2Name)}
+                              </span>
+                              <span className="text-gray-400">
+                                {game.result === "P1" ? "1 : 0" :
+                                 game.result === "P2" ? "0 : 1" : "½ : ½"}
+                              </span>
+                            </div>
+                          ))}
+                        </div>
                       )}
 
-                      {match.status === "FINISHED" && (
-                        <span className="text-sm text-green-400">✓</span>
+                      {/* Подсказка при ничье и доп. партии */}
+                      {isExtraGame && canAddGame && (
+                        <div className="mb-3 rounded border border-orange-600 bg-orange-900/20 px-3 py-2 text-sm text-orange-300">
+                          ⚡ Ничья {scoreP1}:{scoreP2} — играется дополнительная партия!
+                        </div>
+                      )}
+
+                      {/* Ввод результата */}
+                      {canAddGame && (
+                        <div className="space-y-2">
+                          <p className="text-sm text-gray-400">
+                            {isExtraGame ? "Доп. партия" : `Партия ${gamesPlayed + 1}`} — выберите результат:
+                          </p>
+                          <div className="flex gap-2 flex-wrap">
+                            <button
+                              onClick={() => addGame.mutate({ matchId: match.id, result: "P1" })}
+                              disabled={addGame.isPending}
+                              className="rounded bg-blue-600 px-3 py-2 text-sm font-semibold hover:bg-blue-700 disabled:opacity-50"
+                            >
+                              {match.player1?.firstName} победил (1:0)
+                            </button>
+                            <button
+                              onClick={() => addGame.mutate({ matchId: match.id, result: "DRAW" })}
+                              disabled={addGame.isPending || isExtraGame}
+                              className="rounded bg-yellow-600 px-3 py-2 text-sm font-semibold hover:bg-yellow-700 disabled:opacity-50"
+                            >
+                              Ничья (½:½)
+                            </button>
+                            <button
+                              onClick={() => addGame.mutate({ matchId: match.id, result: "P2" })}
+                              disabled={addGame.isPending}
+                              className="rounded bg-orange-600 px-3 py-2 text-sm font-semibold hover:bg-orange-700 disabled:opacity-50"
+                            >
+                              {match.player2?.firstName} победил (0:1)
+                            </button>
+                          </div>
+
+                          {gamesPlayed > 0 && (
+                            <button
+                              onClick={() => removeLastGame.mutate({ matchId: match.id })}
+                              disabled={removeLastGame.isPending}
+                              className="text-xs text-red-400 hover:text-red-300 disabled:opacity-50"
+                            >
+                              ← Отменить последнюю партию
+                            </button>
+                          )}
+
+                          <p className="text-xs text-gray-500">
+                            До победы нужно набрать {maxWins} очко(а) из {maxGames} партий.
+                            {tiebreak === "NONE" && match.bracket === "WINNER" && " При ничье оба участника переходят в нижнюю сетку."}
+                            {tiebreak === "NONE" && (match.bracket === "LOSER" || match.bracket === "GRAND_FINAL") && " При ничье победитель определяется по рейтингу эло."}
+                            {tiebreak === "EXTRA_GAME" && " При ничье играется 1 доп. партия."}
+                            {tiebreak === "POINTS" && " При равных очках победитель определяется по рейтингу эло."}
+                          </p>
+                        </div>
                       )}
                     </div>
                   );

@@ -45,6 +45,8 @@ export default function SignIn() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               className="w-full rounded bg-gray-700 px-3 py-2 text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+              placeholder="your@email.com"
+              autoComplete="email"
               required
             />
           </div>
@@ -56,6 +58,8 @@ export default function SignIn() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               className="w-full rounded bg-gray-700 px-3 py-2 text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+              placeholder="••••••"
+              autoComplete="current-password"
               required
             />
           </div>

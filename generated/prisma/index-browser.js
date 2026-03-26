@@ -123,6 +123,8 @@ exports.Prisma.UserScalarFieldEnum = {
   name: 'name',
   email: 'email',
   password: 'password',
+  role: 'role',
+  rating: 'rating',
   createdAt: 'createdAt'
 };
 
@@ -145,7 +147,8 @@ exports.Prisma.ParticipantScalarFieldEnum = {
   losses: 'losses',
   isEliminated: 'isEliminated',
   bracket: 'bracket',
-  tournamentId: 'tournamentId'
+  tournamentId: 'tournamentId',
+  userId: 'userId'
 };
 
 exports.Prisma.MatchScalarFieldEnum = {
@@ -158,7 +161,16 @@ exports.Prisma.MatchScalarFieldEnum = {
   winnerId: 'winnerId',
   tournamentId: 'tournamentId',
   player1Id: 'player1Id',
-  player2Id: 'player2Id'
+  player2Id: 'player2Id',
+  ratingChangeP1: 'ratingChangeP1',
+  ratingChangeP2: 'ratingChangeP2'
+};
+
+exports.Prisma.GameScalarFieldEnum = {
+  id: 'id',
+  matchId: 'matchId',
+  gameNumber: 'gameNumber',
+  result: 'result'
 };
 
 exports.Prisma.SortOrder = {
@@ -176,7 +188,8 @@ exports.Prisma.ModelName = {
   User: 'User',
   Tournament: 'Tournament',
   Participant: 'Participant',
-  Match: 'Match'
+  Match: 'Match',
+  Game: 'Game'
 };
 
 /**

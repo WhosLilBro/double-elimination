@@ -8,14 +8,17 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-// Пользователь (организатор турнира)
+// Пользователь (пользователь турнира)
 model User {
-  id            String       @id @default(cuid())
+  id            String        @id @default(cuid())
   name          String?
-  email         String       @unique
+  email         String        @unique
   password      String
-  createdAt     DateTime     @default(now())
+  role          String        @default("USER")
+  rating        Int           @default(1000)
+  createdAt     DateTime      @default(now())
   tournaments   Tournament[]
+  participants  Participant[]
 }
 
 // Турнир
@@ -39,11 +42,13 @@ model Participant {
   firstName     String
   lastName      String
   rating        Int         @default(0)
-  losses        Int         @default(0)  // 0 или 1 — при 2 выбывает
+  losses        Int         @default(0)
   isEliminated  Boolean     @default(false)
-  bracket       String      @default("WINNER") // WINNER или LOSER
+  bracket       String      @default("WINNER")
   tournamentId  String
+  userId        String?
   tournament    Tournament  @relation(fields: [tournamentId], references: [id])
+  user          User?       @relation(fields: [userId], references: [id])
   matchesAsP1   Match[]     @relation("Player1")
   matchesAsP2   Match[]     @relation("Player2")
 }
@@ -63,4 +68,15 @@ model Match {
   player1       Participant? @relation("Player1", fields: [player1Id], references: [id])
   player2Id     String?
   player2       Participant? @relation("Player2", fields: [player2Id], references: [id])
+  ratingChangeP1  Int?
+  ratingChangeP2  Int?
+  games         Game[]
+}
+
+model Game {
+  id        String  @id @default(cuid())
+  matchId   String
+  gameNumber Int
+  result    String  // "P1" = победа первого, "P2" = победа второго, "DRAW" = ничья
+  match     Match   @relation(fields: [matchId], references: [id])
 }

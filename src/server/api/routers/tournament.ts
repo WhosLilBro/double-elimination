@@ -4,7 +4,6 @@ import { createTRPCRouter, protectedProcedure } from "~/server/api/trpc";
 export const tournamentRouter = createTRPCRouter({
   getAll: protectedProcedure.query(async ({ ctx }) => {
     return ctx.db.tournament.findMany({
-      where: { userId: ctx.session.user.id },
       orderBy: { createdAt: "desc" },
     });
   }),
@@ -13,7 +12,7 @@ export const tournamentRouter = createTRPCRouter({
     .input(z.object({ id: z.string() }))
     .query(async ({ ctx, input }) => {
       return ctx.db.tournament.findFirst({
-        where: { id: input.id, userId: ctx.session.user.id },
+        where: { id: input.id },
         include: { participants: true, matches: true },
       });
     }),
@@ -28,6 +27,9 @@ export const tournamentRouter = createTRPCRouter({
       })
     )
     .mutation(async ({ ctx, input }) => {
+      if (ctx.session.user.role !== "ADMIN") {
+        throw new Error("Нет доступа");
+      }
       return ctx.db.tournament.create({
         data: {
           ...input,
@@ -39,23 +41,29 @@ export const tournamentRouter = createTRPCRouter({
   delete: protectedProcedure
     .input(z.object({ id: z.string() }))
     .mutation(async ({ ctx, input }) => {
-      // Сначала удаляем матчи, потом участников, потом турнир
-      await ctx.db.match.deleteMany({
+      if (ctx.session.user.role !== "ADMIN") {
+        throw new Error("Нет доступа");
+      }
+      // Сначала удаляем партии, потом матчи, потом участников, потом турнир
+      const matches = await ctx.db.match.findMany({
         where: { tournamentId: input.id },
       });
-      await ctx.db.participant.deleteMany({
-        where: { tournamentId: input.id },
-      });
-      return ctx.db.tournament.delete({
-        where: { id: input.id, userId: ctx.session.user.id },
-      });
+      for (const match of matches) {
+        await ctx.db.game.deleteMany({ where: { matchId: match.id } });
+      }
+      await ctx.db.match.deleteMany({ where: { tournamentId: input.id } });
+      await ctx.db.participant.deleteMany({ where: { tournamentId: input.id } });
+      return ctx.db.tournament.delete({ where: { id: input.id } });
     }),
 
   start: protectedProcedure
     .input(z.object({ id: z.string() }))
     .mutation(async ({ ctx, input }) => {
+      if (ctx.session.user.role !== "ADMIN") {
+        throw new Error("Нет доступа");
+      }
       const tournament = await ctx.db.tournament.findFirst({
-        where: { id: input.id, userId: ctx.session.user.id },
+        where: { id: input.id },
         include: { participants: true },
       });
       if (!tournament) throw new Error("Турнир не найден");

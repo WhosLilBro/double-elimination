@@ -31,7 +31,6 @@ const ResultsPage: NextPage = () => {
     return { ...p, wins, matchLosses: losses, played: playerMatches.length };
   }) ?? [];
 
-  // Победитель — кто не выбыл после завершения турнира
   const sorted = [...stats].sort((a, b) => {
     if (!a.isEliminated && b.isEliminated) return -1;
     if (a.isEliminated && !b.isEliminated) return 1;
@@ -70,6 +69,7 @@ const ResultsPage: NextPage = () => {
         )}
 
         <div className="rounded-lg border border-gray-700 bg-gray-800 p-6">
+          <p className="mb-3 text-sm text-gray-400">Нажмите на имя участника для просмотра подробной статистики</p>
           <table className="w-full text-sm">
             <thead>
               <tr className="border-b border-gray-700 text-left text-gray-400">
@@ -89,7 +89,12 @@ const ResultsPage: NextPage = () => {
                     {i === 0 ? "🥇" : i === 1 ? "🥈" : i === 2 ? "🥉" : i + 1}
                   </td>
                   <td className="py-3 font-medium">
-                    {p.firstName} {p.lastName}
+                    <Link
+                      href={`/tournaments/${id as string}/participants/${p.id}`}
+                      className="hover:text-blue-400 hover:underline"
+                    >
+                      {p.firstName} {p.lastName}
+                    </Link>
                   </td>
                   <td className="py-3 text-gray-400">{p.rating}</td>
                   <td className="py-3 text-green-400">{p.wins}</td>
