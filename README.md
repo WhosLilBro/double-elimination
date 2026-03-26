@@ -1,29 +1,62 @@
-# Create T3 App
+# Проект на T3 Stack (Next.js, Prisma, NextAuth, TypeScript)
 
-This is a [T3 Stack](https://create.t3.gg/) project bootstrapped with `create-t3-app`.
+## 🚀 Описание проекта
 
-## What's next? How do I make an app with this?
+Это клиент-серверное веб-приложение для организации и проведения шахматных турниров по системе с двойным выбыванием с использованием языка TypeScript и современных веб-технологий.
 
-We try to keep this project as simple as possible, so you can start with just the scaffolding we set up for you, and add additional things later when they become necessary.
+Система поддерживает ввод результатов по партиям с учётом шахматных правил (победа = 1 очко, ничья = 0.5 очка), автоматический расчёт рейтинга по системе эло, а также разграничение прав доступа по ролям.
 
-If you are not familiar with the different technologies used in this project, please refer to the respective docs. If you still are in the wind, please join our [Discord](https://t3.gg/discord) and ask for help.
+## 🛠 Технологии
 
-- [Next.js](https://nextjs.org)
-- [NextAuth.js](https://next-auth.js.org)
-- [Prisma](https://prisma.io)
-- [Drizzle](https://orm.drizzle.team)
-- [Tailwind CSS](https://tailwindcss.com)
-- [tRPC](https://trpc.io)
+- T3 Stack (Next.js, TypeScript, Tailwind, tRPC, Prisma, NextAuth)
+- **Next.js 15** – React-фреймворк
+- **TypeScript** – строгая типизация
+- **Prisma** – ORM для работы с базой данных SQLite
+- **NextAuth.js** – аутентификация
+- **Tailwind CSS** – стилизация
+- **Vitest** – тестирование (50 тестов)
 
-## Learn More
+## ⚙️ Функциональность
 
-To learn more about the [T3 Stack](https://create.t3.gg/), take a look at the following resources:
+- Регистрация и авторизация (роли: USER, ADMIN)
+- Создание турниров с настройкой формата серии (Bo1/Bo3/Bo5/Bo7), тайбрейка и типа сетки
+- Добавление участников из зарегистрированных пользователей с поиском
+- Жеребьёвка перед каждым туром (жёсткая сетка / перепосев / случайная)
+- Ввод результатов по партиям: победа / ничья / поражение
+- Автоматический расчёт рейтинга эло после каждого матча
+- Таблица результатов и статистика отдельного участника
+- Панель администратора для управления пользователями
 
-- [Documentation](https://create.t3.gg/)
-- [Learn the T3 Stack](https://create.t3.gg/en/faq#what-learning-resources-are-currently-available) — Check out these awesome tutorials
+## 📦 Установка
+```bash
+# 1. Клонировать репозиторий
+git clone https://github.com/WhosLilBro/double-elimination.git
 
-You can check out the [create-t3-app GitHub repository](https://github.com/t3-oss/create-t3-app) — your feedback and contributions are welcome!
+# 2. Установить зависимости
+npm install
 
-## How do I deploy this?
+# 3. Инициализация БД
+npm run db:push
 
-Follow our deployment guides for [Vercel](https://create.t3.gg/en/deployment/vercel), [Netlify](https://create.t3.gg/en/deployment/netlify) and [Docker](https://create.t3.gg/en/deployment/docker) for more information.
+# 4. Заполнение БД начальными данными
+npm run db:seed
+
+# 5. Запуск разработки
+npm run dev
+```
+
+## 👤 Тестовые аккаунты
+
+После запуска `npm run db:seed` будут созданы пользователи:
+
+| Email | Пароль | Роль |
+|-------|--------|------|
+| ivanov@mail.ru | password123 | ADMIN |
+| petrov@mail.ru | password123 | USER |
+| sergeev@mail.ru | password123 | USER |
+| alexeev@mail.ru | password123 | USER |
+
+## 🧪 Тесты
+```bash
+npm test
+```
